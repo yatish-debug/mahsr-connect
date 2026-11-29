@@ -207,7 +207,7 @@ async def sse_stream(
 # Root & Health Endpoints
 # -----------------------------------------------------------------------------
 
-@app.get("/", include_in_schema=False, response_class=HTMLResponse)
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False, response_class=HTMLResponse)
 def serve_landing_page():
     # If production build dist/ exists, serve it
     dist_index = os.path.join(os.path.dirname(__file__), "dist", "index.html")
@@ -353,7 +353,7 @@ def serve_landing_page():
 </html>""")
 
 
-@app.get("/api")
+@app.api_route("/api", methods=["GET", "HEAD"])
 def api_root():
     return {
         "service": "MAHSR Connect Backend Engine",
@@ -370,7 +370,7 @@ def api_root():
     }
 
 
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health_check():
     return {"status": "ok"}
 
