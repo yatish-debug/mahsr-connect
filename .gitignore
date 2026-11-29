@@ -34,3 +34,8 @@ ENV/
 .DS_Store
 Thumbs.db
 *.log
+
+# Local Reports & Pitch Decks (Do not push to GitHub)
+*.pdf
+pitch_deck.html
+pitch_deck_preview.png
