@@ -261,7 +261,7 @@ async def create_booking(request: Request, response: Response):
             s = p.get("seat", "1A")
             key = (dep_id, c, s)
             lock = SEAT_LOCKS.get(key)
-            if lock and lock["expires"] > now:
+            if lock and lock["expires"] > now and not DEMO_MODE:
                 raise HTTPException(409, f"Seat {c}-{s} is currently held or booked")
 
         bid = "BK" + uuid.uuid4().hex[:8].upper()

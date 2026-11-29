@@ -52,22 +52,9 @@ export const JourneyProvider = ({ children }) => {
   const [seatMap, setSeatMap] = useState(null);
   const [isLoadingSeatMap, setIsLoadingSeatMap] = useState(false);
 
-  // Booking & Digital Boarding Pass State
-  const [activeBooking, setActiveBooking] = useState(() => {
-    try {
-      const cached = localStorage.getItem(LOCAL_STORAGE_BOOKING_KEY);
-      return cached ? JSON.parse(cached) : null;
-    } catch {
-      return null;
-    }
-  });
-  const [bookingId, setBookingId] = useState(() => {
-    try {
-      const cached = localStorage.getItem(LOCAL_STORAGE_BOOKING_KEY);
-      if (cached) return JSON.parse(cached).booking_id;
-    } catch { }
-    return 'MAHSR-984210';
-  });
+  // Booking & Digital Boarding Pass State (Starts clean on refresh)
+  const [activeBooking, setActiveBooking] = useState(null);
+  const [bookingId, setBookingId] = useState(null);
 
   // Two-Step Self-Ticketing & 10-Minute Seat Hold State
   const [pendingBooking, setPendingBooking] = useState(null);
@@ -76,6 +63,22 @@ export const JourneyProvider = ({ children }) => {
   const [holdCountdownSeconds, setHoldCountdownSeconds] = useState(600);
   const [activeTicket, setActiveTicket] = useState(null);
   const [gateCheckInStatus, setGateCheckInStatus] = useState('IDLE');
+
+  // Confirmed Ticket Boolean - Gated so Navigation and Timers ONLY start after ticket is confirmed!
+  const hasConfirmedTicket = Boolean(
+    activeBooking &&
+    activeBooking.status === 'CONFIRMED' &&
+    (activeTicket || (Array.isArray(activeBooking.tickets) && activeBooking.tickets.length > 0) || activeBooking.qr_image_base64)
+  );
+
+  // Clean local storage cache on initial system refresh
+  useEffect(() => {
+    try {
+      localStorage.removeItem(LOCAL_STORAGE_BOOKING_KEY);
+      localStorage.removeItem(LOCAL_STORAGE_NAV_KEY);
+      localStorage.removeItem('mahsr_cached_notifications');
+    } catch { }
+  }, []);
 
   // 10-Minute Hold Countdown Timer
   useEffect(() => {
@@ -97,7 +100,8 @@ export const JourneyProvider = ({ children }) => {
   // Step 1: 15s (Concourse Entry), Step 2: 15s (Optical Screening), Step 3: 20s (Platform Transit), Step 4: 10s (Coach Align), Step 5: 10s (Seat Settlement)
   const STEP_DURATIONS = { 1: 15, 2: 15, 3: 20, 4: 10, 5: 10 };
   const [stepSecondsRemaining, setStepSecondsRemaining] = useState(15);
-  const [isStepTimerActive, setIsStepTimerActive] = useState(true);
+  // Timers ONLY start after ticket generation!
+  const [isStepTimerActive, setIsStepTimerActive] = useState(false);
 
   // Corridor Sequential Progression Simulation State (BKC -> THN -> VRR -> BSR -> VPI -> BLM -> SRT -> BRC -> BDQ -> AND -> ADI -> SBT)
   const CORRIDOR_12_STATIONS = [
@@ -339,13 +343,43 @@ export const JourneyProvider = ({ children }) => {
       const booking = await api.createBooking(payload);
       setActiveBooking(booking);
       setBookingId(booking.booking_id);
-      try {
-        localStorage.setItem(LOCAL_STORAGE_BOOKING_KEY, JSON.stringify(booking));
-      } catch { }
+      if (booking.ticket_details && booking.ticket_details.length > 0) {
+        setActiveTicket(booking.ticket_details[0]);
+      } else if (booking.tickets && typeof booking.tickets[0] === 'object') {
+        setActiveTicket(booking.tickets[0]);
+      } else {
+        setActiveTicket({
+          ticket_id: booking.tickets?.[0] || 'MH-VERIFIED-PASS',
+          booking_id: booking.booking_id,
+          qr_png_base64: booking.qr_image_base64,
+          qr_text: booking.qr_payload || booking.booking_id,
+        });
+      }
       loadCoachSeats(trainId, selectedCoachId);
+
+      // ACTIVATE STATION ENTRY & NAVIGATION TIMERS!
+      setCurrentStepperStep(1);
+      setStepSecondsRemaining(15);
+      setIsStepTimerActive(true);
+
+      // Push real-time notification
+      const notif = {
+        notification_id: `NOTIF-TICKET-${Date.now()}`,
+        booking_id: booking.booking_id,
+        category: 'DEPARTURE_REMINDER',
+        accent_color: '#C2A24F',
+        title: 'Digital Boarding Pass Generated • Concourse Entry Open',
+        message: `PNR: ${booking.booking_id} • Coach ${selectedCoachId} • Seat ${seat}. Concourse wayfinding active. Proceed to Checkpoint 1.`,
+        description: 'Station gates, biometric screening lanes, and stopping zones synchronized.',
+        metadata: { deep_link: '#station-nav', step: 1 },
+        timestamp: new Date().toISOString(),
+        read: false,
+      };
+      setNotifications(prev => [notif, ...prev]);
 
       // Play audio confirmation chime
       playStationChime();
+      speakAnnouncement(`Ticket confirmed. Digital boarding pass generated for Coach ${selectedCoachId}, Seat ${seat}. Concourse Entry Gate active. Proceed to Checkpoint 1.`, language);
 
       return booking;
     } catch (err) {
@@ -403,27 +437,41 @@ export const JourneyProvider = ({ children }) => {
       setBookingId(res.booking_id);
       if (res.tickets && res.tickets.length > 0) {
         setActiveTicket(res.tickets[0]);
+      } else if (res.ticket_details && res.ticket_details.length > 0) {
+        setActiveTicket(res.ticket_details[0]);
+      } else {
+        setActiveTicket({
+          ticket_id: 'MH-VERIFIED-PASS',
+          booking_id: res.booking_id,
+          qr_png_base64: res.qr_image_base64,
+          qr_text: res.qr_payload || res.booking_id,
+        });
       }
       setIsOtpModalOpen(false);
 
-      try {
-        localStorage.setItem(LOCAL_STORAGE_BOOKING_KEY, JSON.stringify(res));
-      } catch { }
+      // ACTIVATE STATION ENTRY & NAVIGATION TIMERS!
+      setCurrentStepperStep(1);
+      setStepSecondsRemaining(15);
+      setIsStepTimerActive(true);
 
       playStationChime();
 
       // Push real-time notification
       const notif = {
-        notification_id: `NOTIF-CONF-${Date.now()}`,
+        notification_id: `NOTIF-TICKET-${Date.now()}`,
         booking_id: res.booking_id,
         category: 'DEPARTURE_REMINDER',
         accent_color: '#C2A24F',
-        title: 'Digital Pass Issued (Two-Step Verified)',
-        message: `PNR: ${res.booking_id} • Coach ${res.coach || selectedCoachId} • Seat ${res.seats?.[0] || selectedSeat}`,
+        title: 'Digital Boarding Pass Generated • Concourse Entry Open',
+        message: `PNR: ${res.booking_id} • Coach ${res.coach || selectedCoachId} • Seat ${res.seats?.[0] || selectedSeat}. Concourse wayfinding active. Proceed to Checkpoint 1.`,
+        description: 'Station entry turnstile gates, biometric screening lanes, and stopping zones synchronized.',
+        metadata: { deep_link: '#station-nav', step: 1 },
         timestamp: new Date().toISOString(),
         read: false,
       };
       setNotifications(prev => [notif, ...prev]);
+
+      speakAnnouncement(`Ticket confirmed. Digital boarding pass generated for Coach ${res.coach || selectedCoachId}, Seat ${res.seats?.[0] || selectedSeat}. Concourse Entry Gate active. Proceed to Checkpoint 1.`, language);
 
       return res;
     } catch (err) {
@@ -644,6 +692,46 @@ export const JourneyProvider = ({ children }) => {
     const timer = setInterval(() => {
       if (transitMotion === 'CRUISING') {
         setNextStationSeconds(prev => {
+          // Train Update: Top speed cruising milestone at 18s
+          if (prev === 18) {
+            const curr = corridorRoute[transitStationIndex]?.station_name || 'Station';
+            const nxt = corridorRoute[transitStationIndex + 1]?.station_name || 'Next Station';
+            setNotifications(nPrev => [
+              {
+                notification_id: `NOTIF-SPEED-${Date.now()}`,
+                category: 'IN_TRANSIT',
+                accent_color: '#C2A24F',
+                title: 'Train Update: Cruising Speed 320 km/h',
+                message: `Bullet Express cruising at 320 km/h nominal. ATC cab signaling clear from ${curr} to ${nxt}.`,
+                description: `Traction motor efficiency nominal. Scheduled arrival in 18s.`,
+                metadata: { deep_link: '#journey-mode', speed_kmh: 320 },
+                timestamp: new Date().toISOString(),
+                read: false,
+              },
+              ...nPrev,
+            ]);
+          }
+
+          // Train Update: Approaching next station at 10s
+          if (prev === 10) {
+            const nxt = corridorRoute[transitStationIndex + 1]?.station_name || 'Next Station';
+            setNotifications(nPrev => [
+              {
+                notification_id: `NOTIF-APPROACH-${Date.now()}`,
+                category: 'SCHEDULE_VARIANCE',
+                accent_color: '#C2A24F',
+                title: `Train Update: Approaching ${nxt}`,
+                message: `Train decelerating from 320 km/h for scheduled halt in 10s. Platform screen doors open on left.`,
+                description: `Prepare for 5-second passenger interchange halt at ${nxt}.`,
+                metadata: { deep_link: '#journey-mode' },
+                timestamp: new Date().toISOString(),
+                read: false,
+              },
+              ...nPrev,
+            ]);
+            speakAnnouncement(`Attention passengers: Approaching ${nxt} in 10 seconds.`, language);
+          }
+
           if (prev > 1) {
             return prev - 1;
           }
@@ -1009,59 +1097,14 @@ export const JourneyProvider = ({ children }) => {
     setNotifications(prev => prev.map(n => ({ ...n, read: true })));
   }, []);
 
-  // Initial Notifications Loader
+  // On fresh system startup or refresh, notifications tray starts 100% clean
   useEffect(() => {
-    if (!bookingId) return;
-    let mounted = true;
-    async function fetchNotifs() {
-      try {
-        const data = await api.getNotifications(bookingId);
-        if (mounted) {
-          if (Array.isArray(data) && data.length > 0) {
-            setNotifications(data);
-          } else {
-            // Seed pristine PRD Milestone 1 and Milestone 2 for active booking
-            setNotifications([
-              {
-                notification_id: 'NOTIF-01',
-                category: 'DEPARTURE_REMINDER',
-                accent_color: '#D32F2F',
-                title: 'Departure Reminder',
-                message: 'Your train departs in 30 minutes.',
-                description: 'Station baggage screening line at Concourse Portal B is currently nominal. Please proceed to security check.',
-                metadata: {
-                  deep_link: '#station-nav',
-                  gate: 'Gate 04',
-                  platform: boardingInfo?.assigned_platform || '02',
-                },
-                timestamp: new Date(Date.now() - 15 * 60000).toISOString(),
-                read: false,
-              },
-              {
-                notification_id: 'NOTIF-02',
-                category: 'BOARDING_CALL',
-                accent_color: '#C2A24F',
-                title: 'Boarding Call',
-                message: `Proceed to Platform [ ${boardingInfo?.assigned_platform || '02'} ].`,
-                description: `Turnstiles open for biometric ticket scanning. Follow lighted floor strip to Coach Stopping Zone [ ${boardingInfo?.coach_stopping_zone || 'Zone A1'} ].`,
-                metadata: {
-                  deep_link: '#platform-boarding',
-                  platform: boardingInfo?.assigned_platform || '02',
-                  zone: boardingInfo?.coach_stopping_zone || 'Zone A1',
-                },
-                timestamp: new Date(Date.now() - 5 * 60000).toISOString(),
-                read: false,
-              },
-            ]);
-          }
-        }
-      } catch (err) {
-        console.warn('Notifications fetch note:', err.message);
-      }
-    }
-    fetchNotifs();
-    return () => { mounted = false; };
-  }, [bookingId, boardingInfo]);
+    setNotifications([]);
+  }, []);
+
+  const clearAllNotifications = useCallback(() => {
+    setNotifications([]);
+  }, []);
 
   const value = {
     // Multilingual
@@ -1107,6 +1150,7 @@ export const JourneyProvider = ({ children }) => {
     // Booking & Ticket (Two-Step Ticketing Supported)
     activeBooking,
     bookingId,
+    hasConfirmedTicket,
     confirmReservation,
     pendingBooking,
     isOtpModalOpen,

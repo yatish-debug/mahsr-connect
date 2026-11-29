@@ -14,6 +14,7 @@ export default function StationNavigation() {
     stepFreeRoute,
     toggleStepFreeRoute,
     bookingId,
+    hasConfirmedTicket,
     boardingInfo,
     selectedCoachId,
     predictiveDelay,
@@ -127,6 +128,52 @@ export default function StationNavigation() {
           </span>
         </div>
 
+        {/* Dynamic Ticket Status & Guidance Banner */}
+        {!hasConfirmedTicket ? (
+          <div className="mb-8 p-6 sm:p-8 rounded-2xl bg-[#1C1C1C] border border-[#C2A24F]/50 text-[#F8F0E6] shadow-xl flex items-center justify-between flex-wrap gap-6">
+            <div className="flex items-start sm:items-center space-x-4">
+              <div className="w-12 h-12 rounded-xl bg-[#C2A24F]/10 border border-[#C2A24F]/40 flex items-center justify-center text-[#C2A24F] shrink-0 mt-1 sm:mt-0">
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <div>
+                <div className="flex items-center space-x-2">
+                  <span className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-[#C2A24F]/20 text-[#C2A24F] uppercase font-bold border border-[#C2A24F]/40">
+                    Awaiting Ticket Confirmation
+                  </span>
+                  <span className="text-xs text-[#AAAAAA] font-mono hidden sm:inline">• Concourse Turnstiles On Standby</span>
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-[#F8F0E6] mt-1">
+                  Station Entry & Wayfinding Timers Start Once Ticket Is Generated
+                </h3>
+                <p className="text-xs text-[#AAAAAA] font-mono mt-1 max-w-2xl">
+                  Please complete Journey Planning and confirm your Ticket Booking (Step 1 & Step 2 OTP verification) in Module B. Your digital boarding pass will automatically activate Concourse Checkpoint 1.
+                </p>
+              </div>
+            </div>
+            <a
+              href="#seat-booking"
+              className="px-5 py-2.5 rounded-xl bg-[#D32F2F] hover:bg-[#B71C1C] text-white font-mono text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#D32F2F]/30 transit-ease inline-flex items-center space-x-2 shrink-0"
+            >
+              <span>Book Ticket in Module B</span>
+              <span>→</span>
+            </a>
+          </div>
+        ) : (
+          <div className="mb-8 p-4 rounded-xl bg-[#1C1C1C] border border-[#C2A24F]/40 text-[#F8F0E6] shadow flex items-center justify-between flex-wrap gap-3">
+            <div className="flex items-center space-x-3">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#C2A24F] animate-pulse"></span>
+              <span className="text-xs font-mono text-[#F8F0E6] font-semibold">
+                ✓ Digital Boarding Pass Verified • Real-Time Station Wayfinding Active • Optical Sensors Live
+              </span>
+            </div>
+            <span className="text-[11px] font-mono text-[#C2A24F]">
+              Checkpoint {currentStepperStep} of 5
+            </span>
+          </div>
+        )}
+
         {/* FR-E1: 5-Stage Guided Route Stepper */}
         <div className="bg-mahsr-white rounded-2xl p-6 sm:p-8 border border-mahsr-silver/40 shadow-xl mb-10">
 
@@ -211,14 +258,16 @@ export default function StationNavigation() {
                 <span className="text-mahsr-silver block">Walk & Clearance Countdown:</span>
                 <div className="flex items-center justify-end space-x-2">
                   <span className="text-2xl font-bold font-mono tabular-nums text-mahsr-crimson">
-                    {stepSecondsRemaining}s
+                    {hasConfirmedTicket ? `${stepSecondsRemaining}s` : '--'}
                   </span>
                   <span className="text-[10px] uppercase px-1.5 py-0.5 rounded bg-mahsr-obsidian text-mahsr-gold font-bold">
-                    {isStepTimerActive ? 'LIVE' : 'PAUSED'}
+                    {!hasConfirmedTicket ? 'STANDBY' : (isStepTimerActive ? 'LIVE' : 'PAUSED')}
                   </span>
                 </div>
                 <span className="text-[10px] text-mahsr-silver block mt-0.5">
-                  Auto-advancing to next step in {stepSecondsRemaining}s
+                  {hasConfirmedTicket
+                    ? `Auto-advancing to next step in ${stepSecondsRemaining}s`
+                    : 'Wayfinding timer will start upon ticket generation'}
                 </span>
               </div>
             </div>
@@ -227,7 +276,7 @@ export default function StationNavigation() {
             <div className="w-full bg-mahsr-silver/30 h-1.5 rounded-full overflow-hidden">
               <div 
                 className="bg-mahsr-crimson h-full transition-all duration-1000 ease-linear rounded-full"
-                style={{ width: `${progressPercent}%` }}
+                style={{ width: `${hasConfirmedTicket ? progressPercent : 0}%` }}
               ></div>
             </div>
 
@@ -235,8 +284,10 @@ export default function StationNavigation() {
             <div className="pt-4 border-t border-mahsr-silver/30 flex items-center justify-between flex-wrap gap-3">
               <div className="flex items-center space-x-3 text-xs font-mono text-mahsr-silver">
                 <div className="flex items-center space-x-1.5">
-                  <span className={`w-2 h-2 rounded-full ${isStepTimerActive ? 'bg-mahsr-gold animate-pulse' : 'bg-mahsr-silver'}`}></span>
-                  <span>Optical Turnstile Sensor: Active</span>
+                  <span className={`w-2 h-2 rounded-full ${hasConfirmedTicket && isStepTimerActive ? 'bg-mahsr-gold animate-pulse' : 'bg-mahsr-silver'}`}></span>
+                  <span>
+                    Optical Turnstile Sensor: {hasConfirmedTicket ? 'Active' : 'Standby (Awaiting Mobile QR Pass)'}
+                  </span>
                 </div>
 
                 {/* Pause / Resume Countdown Button */}

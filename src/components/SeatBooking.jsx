@@ -28,6 +28,7 @@ export default function SeatBooking() {
     currentStepperStep,
     activeBooking,
     bookingId,
+    hasConfirmedTicket,
     pendingBooking,
     isOtpModalOpen,
     setIsOtpModalOpen,
@@ -532,105 +533,211 @@ export default function SeatBooking() {
             </div>
 
             {/* FR-B4: Digital QR Ticket Preview Card */}
-            <div id="digital-pass-card" className="bg-mahsr-obsidian text-mahsr-alabaster rounded-2xl p-6 border-l-4 border-mahsr-crimson border-y border-r border-mahsr-silver/30 shadow-xl relative overflow-hidden">
-              <div className="flex items-center justify-between pb-4 border-b border-mahsr-silver/30">
+            <div id="digital-pass-card" className={`rounded-2xl p-6 border-l-4 shadow-xl relative overflow-hidden transition-all duration-300 ${
+              hasConfirmedTicket 
+                ? 'bg-mahsr-obsidian text-mahsr-alabaster border-mahsr-crimson border-y border-r border-mahsr-silver/30' 
+                : 'bg-mahsr-obsidian/95 text-mahsr-alabaster border-mahsr-silver/50 border-y border-r border-mahsr-silver/20'
+            }`}>
+              
+              {!hasConfirmedTicket ? (
+                /* STANDBY / AWAITING TICKET CONFIRMATION MODE */
                 <div>
-                  <span className="text-[10px] uppercase font-mono tracking-wider text-mahsr-silver block">Digital Boarding Pass</span>
-                  <span className="text-sm font-semibold tracking-wider text-mahsr-white">MAHSR Express Transit</span>
-                </div>
-                <span className="px-2.5 py-1 rounded-md bg-mahsr-gold/15 border border-mahsr-gold/60 text-mahsr-gold text-[10px] font-mono font-semibold uppercase tracking-wider">
-                  HMAC Verified
-                </span>
-              </div>
+                  <div className="flex items-center justify-between pb-4 border-b border-mahsr-silver/30">
+                    <div>
+                      <span className="text-[10px] uppercase font-mono tracking-wider text-mahsr-silver block">Digital Boarding Pass</span>
+                      <span className="text-sm font-semibold tracking-wider text-mahsr-white">MAHSR Express Transit</span>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-md bg-mahsr-crimson/15 border border-mahsr-crimson/60 text-mahsr-crimson text-[10px] font-mono font-semibold uppercase tracking-wider flex items-center space-x-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-mahsr-crimson animate-pulse"></span>
+                      <span>Standby • Step 2 Required</span>
+                    </span>
+                  </div>
 
-              <div className="py-4 border-b border-mahsr-silver/20 flex items-center justify-between">
+                  <div className="py-4 border-b border-mahsr-silver/20 flex items-center justify-between opacity-80">
+                    <div>
+                      <span className="text-[10px] uppercase font-mono text-mahsr-silver block">Origin</span>
+                      <span className="text-base font-bold text-mahsr-white">{originName}</span>
+                    </div>
+                    <div className="text-center px-2">
+                      <span className="text-mahsr-silver text-sm font-mono">───►</span>
+                      <span className="block text-[9px] font-mono text-mahsr-silver">SPEED 320</span>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-[10px] uppercase font-mono text-mahsr-silver block">Destination</span>
+                      <span className="text-base font-bold text-mahsr-white">{destName}</span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-4 gap-2 py-4 border-b border-mahsr-silver/20 text-center font-mono">
+                    <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
+                      <span className="block text-[9px] uppercase text-mahsr-silver">Train ID</span>
+                      <span className="text-xs font-bold text-mahsr-silver">{activeTrain?.train_id || 'EX-101'}</span>
+                    </div>
+                    <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
+                      <span className="block text-[9px] uppercase text-mahsr-silver">Coach</span>
+                      <span className="text-xs font-bold text-mahsr-white">Coach {selectedCoachId}</span>
+                    </div>
+                    <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
+                      <span className="block text-[9px] uppercase text-mahsr-silver">Seat</span>
+                      <span className="text-xs font-bold text-mahsr-gold">
+                        {selectedSeat !== '--' ? selectedSeat : '2A'}
+                      </span>
+                    </div>
+                    <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
+                      <span className="block text-[9px] uppercase text-mahsr-silver">Gate</span>
+                      <span className="text-xs font-bold text-mahsr-silver">Gate 3A</span>
+                    </div>
+                  </div>
+
+                  {/* Standby Explanation Box */}
+                  <div className="my-4 p-4 rounded-xl bg-mahsr-white/5 border border-dashed border-mahsr-silver/30 text-center space-y-2">
+                    <div className="w-10 h-10 mx-auto rounded-full bg-mahsr-crimson/15 border border-mahsr-crimson/40 flex items-center justify-center text-mahsr-crimson">
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                      </svg>
+                    </div>
+                    <div className="text-xs font-semibold text-mahsr-white">Pass Cryptographically Locked</div>
+                    <p className="text-[11px] font-mono text-mahsr-silver leading-relaxed">
+                      Your cryptographic HMAC-SHA256 boarding pass and Station Navigation timers will start immediately once Step 2 OTP confirmation is completed.
+                    </p>
+                    {pendingBooking ? (
+                      <button
+                        type="button"
+                        onClick={() => setIsOtpModalOpen(true)}
+                        className="mt-2 px-4 py-2 bg-mahsr-gold hover:bg-mahsr-gold/90 text-mahsr-obsidian text-xs font-mono font-bold rounded-lg uppercase tracking-wider shadow transition-all inline-flex items-center space-x-2"
+                      >
+                        <span>Enter 6-Digit OTP ({formatHoldTime(holdCountdownSeconds)} left)</span>
+                        <span>➔</span>
+                      </button>
+                    ) : (
+                      <div className="text-[10px] font-mono text-mahsr-gold pt-1">
+                        ▲ Complete passenger form and click &quot;Proceed to Step 2&quot; above to lock your seat.
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Disabled Gate Tap-in */}
+                  <div className="pt-2 border-t border-mahsr-silver/20 opacity-50">
+                    <div className="w-full py-2.5 rounded-lg bg-mahsr-white/10 text-mahsr-silver font-mono text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-2 cursor-not-allowed">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                      </svg>
+                      <span>Turnstile Gate Tap-In • Standby</span>
+                    </div>
+                    <div className="text-[10px] text-center font-mono text-mahsr-silver/70 mt-1">
+                      Station Navigation and Turnstile gates unlock upon Ticket Generation
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                /* ACTIVE CONFIRMED DIGITAL BOARDING PASS */
                 <div>
-                  <span className="text-[10px] uppercase font-mono text-mahsr-silver block">Origin</span>
-                  <span className="text-base font-bold text-mahsr-white">{originName}</span>
-                </div>
-                <div className="text-center px-2">
-                  <span className="text-mahsr-gold text-sm font-mono">───►</span>
-                  <span className="block text-[9px] font-mono text-mahsr-silver">SPEED 320</span>
-                </div>
-                <div className="text-right">
-                  <span className="text-[10px] uppercase font-mono text-mahsr-silver block">Destination</span>
-                  <span className="text-base font-bold text-mahsr-white">{destName}</span>
-                </div>
-              </div>
+                  <div className="flex items-center justify-between pb-4 border-b border-mahsr-silver/30">
+                    <div>
+                      <span className="text-[10px] uppercase font-mono tracking-wider text-mahsr-silver block">Digital Boarding Pass</span>
+                      <span className="text-sm font-semibold tracking-wider text-mahsr-white">MAHSR Express Transit</span>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-md bg-mahsr-gold/15 border border-mahsr-gold/60 text-mahsr-gold text-[10px] font-mono font-semibold uppercase tracking-wider">
+                      HMAC Verified
+                    </span>
+                  </div>
 
-              <div className="grid grid-cols-4 gap-2 py-4 border-b border-mahsr-silver/20 text-center font-mono">
-                <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
-                  <span className="block text-[9px] uppercase text-mahsr-silver">Train ID</span>
-                  <span className="text-xs font-bold text-mahsr-gold">{activeTrain?.train_id || 'EX-101'}</span>
-                </div>
-                <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
-                  <span className="block text-[9px] uppercase text-mahsr-silver">Coach</span>
-                  <span className="text-xs font-bold text-mahsr-white">Coach {selectedCoachId}</span>
-                </div>
-                <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
-                  <span className="block text-[9px] uppercase text-mahsr-silver">Seat</span>
-                  <span className="text-xs font-bold text-mahsr-crimson">
-                    {selectedSeat !== '--' ? selectedSeat : '2A'}
-                  </span>
-                </div>
-                <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
-                  <span className="block text-[9px] uppercase text-mahsr-silver">Gate</span>
-                  <span className="text-xs font-bold text-mahsr-gold">Gate 3A</span>
-                </div>
-              </div>
+                  <div className="py-4 border-b border-mahsr-silver/20 flex items-center justify-between">
+                    <div>
+                      <span className="text-[10px] uppercase font-mono text-mahsr-silver block">Origin</span>
+                      <span className="text-base font-bold text-mahsr-white">{originName}</span>
+                    </div>
+                    <div className="text-center px-2">
+                      <span className="text-mahsr-gold text-sm font-mono">───►</span>
+                      <span className="block text-[9px] font-mono text-mahsr-silver">SPEED 320</span>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-[10px] uppercase font-mono text-mahsr-silver block">Destination</span>
+                      <span className="text-base font-bold text-mahsr-white">{destName}</span>
+                    </div>
+                  </div>
 
-              {/* QR Image & Gate Tap-in */}
-              <div className="pt-4 flex items-center space-x-4">
-                <div className="w-20 h-20 bg-mahsr-white p-1 rounded-lg border border-mahsr-gold flex-shrink-0 flex items-center justify-center overflow-hidden">
-                  {activeBooking?.qr_image_base64 || activeTicket?.qr_png_base64 ? (
-                    <img
-                      src={activeTicket?.qr_png_base64 || activeBooking?.qr_image_base64}
-                      alt="HMAC QR Digital Pass"
-                      className="w-full h-full object-contain"
-                    />
-                  ) : (
-                    <svg className="w-full h-full text-mahsr-obsidian" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm10-2h3v3h-3v-3zm5 0h3v3h-3v-3zm-5 5h3v3h-3v-3zm5 0h3v3h-3v-3zm-2-2h2v2h-2v-2zM6 6h2v2H6V6zm10 0h2v2h-2V6zM6 18h2v2H6v-2z" />
-                    </svg>
+                  <div className="grid grid-cols-4 gap-2 py-4 border-b border-mahsr-silver/20 text-center font-mono">
+                    <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
+                      <span className="block text-[9px] uppercase text-mahsr-silver">Train ID</span>
+                      <span className="text-xs font-bold text-mahsr-gold">{activeTrain?.train_id || 'EX-101'}</span>
+                    </div>
+                    <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
+                      <span className="block text-[9px] uppercase text-mahsr-silver">Coach</span>
+                      <span className="text-xs font-bold text-mahsr-white">Coach {selectedCoachId}</span>
+                    </div>
+                    <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
+                      <span className="block text-[9px] uppercase text-mahsr-silver">Seat</span>
+                      <span className="text-xs font-bold text-mahsr-crimson">
+                        {selectedSeat !== '--' ? selectedSeat : '2A'}
+                      </span>
+                    </div>
+                    <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
+                      <span className="block text-[9px] uppercase text-mahsr-silver">Gate</span>
+                      <span className="text-xs font-bold text-mahsr-gold">Gate 3A</span>
+                    </div>
+                  </div>
+
+                  {/* QR Image & Gate Tap-in */}
+                  <div className="pt-4 flex items-center space-x-4">
+                    <div className="w-20 h-20 bg-mahsr-white p-1 rounded-lg border border-mahsr-gold flex-shrink-0 flex items-center justify-center overflow-hidden">
+                      {activeBooking?.qr_image_base64 || activeTicket?.qr_png_base64 ? (
+                        <img
+                          src={activeTicket?.qr_png_base64 || activeBooking?.qr_image_base64}
+                          alt="HMAC QR Digital Pass"
+                          className="w-full h-full object-contain"
+                        />
+                      ) : (
+                        <svg className="w-full h-full text-mahsr-obsidian" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm10-2h3v3h-3v-3zm5 0h3v3h-3v-3zm-5 5h3v3h-3v-3zm5 0h3v3h-3v-3zm-2-2h2v2h-2v-2zM6 6h2v2H6V6zm10 0h2v2h-2V6zM6 18h2v2H6v-2z" />
+                        </svg>
+                      )}
+                    </div>
+
+                    <div className="text-xs font-mono space-y-1">
+                      <div className="text-mahsr-silver text-[10px]">Optical Biometric Sensor Ready</div>
+                      <div className="text-mahsr-gold text-[11px] font-semibold">
+                        {activeBooking?.booking_id || bookingId}
+                      </div>
+                      <div className="text-mahsr-silver text-[9px]">
+                        Ticket ID: {activeTicket?.ticket_id || 'MH-VERIFIED-PASS'}
+                      </div>
+                      <div className="text-[9px] text-mahsr-white/70">
+                        Platform 01 | Stopping Zone: Zone A1
+                      </div>
+                    </div>
+                  </div>
+
+                  {gateNotice && (
+                    <div className="mt-3 p-2 bg-mahsr-white/10 rounded border border-mahsr-gold/40 text-[11px] font-mono text-mahsr-gold text-center animate-fade-in">
+                      {gateNotice}
+                    </div>
                   )}
-                </div>
 
-                <div className="text-xs font-mono space-y-1">
-                  <div className="text-mahsr-silver text-[10px]">Optical Biometric Sensor Ready</div>
-                  <div className="text-mahsr-gold text-[11px] font-semibold">
-                    {activeBooking?.booking_id || bookingId}
+                  {/* Turnstile Tap-in Button */}
+                  <div className="mt-4 pt-3 border-t border-mahsr-silver/20 space-y-1.5">
+                    <button
+                      type="button"
+                      onClick={handleTurnstileTapIn}
+                      className="w-full py-2.5 rounded-lg bg-mahsr-gold hover:bg-mahsr-gold/90 text-mahsr-obsidian font-mono text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-2 transition-all shadow"
+                    >
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                      </svg>
+                      <span>Turnstile Gate Tap-In: Validate Step {currentStepperStep} of 5</span>
+                    </button>
+                    <div className="text-[10px] text-center font-mono text-mahsr-silver">
+                      Station Checkpoint {currentStepperStep} of 5 • Cryptographic HMAC-SHA256 verification
+                    </div>
+                    <a
+                      href="#station-nav"
+                      className="block text-center text-[10px] font-mono text-mahsr-gold hover:underline pt-1"
+                    >
+                      Proceed to Station Navigation ➔
+                    </a>
                   </div>
-                  <div className="text-mahsr-silver text-[9px]">
-                    Ticket ID: {activeTicket?.ticket_id || 'MH-VERIFIED-PASS'}
-                  </div>
-                  <div className="text-[9px] text-mahsr-white/70">
-                    Platform 01 | Stopping Zone: Zone A1
-                  </div>
-                </div>
-              </div>
-
-              {gateNotice && (
-                <div className="mt-3 p-2 bg-mahsr-white/10 rounded border border-mahsr-gold/40 text-[11px] font-mono text-mahsr-gold text-center animate-fade-in">
-                  {gateNotice}
                 </div>
               )}
-
-              {/* Turnstile Tap-in Button */}
-              <div className="mt-4 pt-3 border-t border-mahsr-silver/20 space-y-1.5">
-                <button
-                  type="button"
-                  onClick={handleTurnstileTapIn}
-                  className="w-full py-2.5 rounded-lg bg-mahsr-gold hover:bg-mahsr-gold/90 text-mahsr-obsidian font-mono text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-2 transition-all shadow"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-                  </svg>
-                  <span>Turnstile Gate Tap-In: Validate Step {currentStepperStep} of 5</span>
-                </button>
-                <div className="text-[10px] text-center font-mono text-mahsr-silver">
-                  Station Checkpoint {currentStepperStep} of 5 • Cryptographic HMAC-SHA256 verification
-                </div>
-              </div>
 
             </div>
 
