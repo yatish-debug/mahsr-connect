@@ -234,11 +234,7 @@ def api_root():
 
 @app.get("/health")
 def health_check():
-    return {
-        "status": "HEALTHY",
-        "active_sse_subscribers": broadcaster.active_connections_count,
-        "timestamp": datetime.utcnow().isoformat() + "Z"
-    }
+    return {"status": "ok"}
 
 
 if __name__ == "__main__":
