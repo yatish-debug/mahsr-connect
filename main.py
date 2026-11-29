@@ -12,7 +12,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse, FileResponse
+from fastapi.responses import StreamingResponse, FileResponse, HTMLResponse
 
 from storage import initialize_storage
 from routers import planner, booking, operations, simulator
@@ -207,12 +207,150 @@ async def sse_stream(
 # Root & Health Endpoints
 # -----------------------------------------------------------------------------
 
-@app.get("/", include_in_schema=False)
+@app.get("/", include_in_schema=False, response_class=HTMLResponse)
 def serve_landing_page():
-    index_path = os.path.join(os.path.dirname(__file__), "index.html")
-    if os.path.exists(index_path):
-        return FileResponse(index_path)
-    return {"message": "MAHSR Connect Landing Page"}
+    # If production build dist/ exists, serve it
+    dist_index = os.path.join(os.path.dirname(__file__), "dist", "index.html")
+    if os.path.exists(dist_index):
+        return FileResponse(dist_index)
+
+    return HTMLResponse("""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAHSR Connect — High-Speed Rail Backend Engine</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #121212;
+      color: #F8F0E6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #1C1C1C;
+      border: 1px solid #333;
+      border-left: 6px solid #D32F2F;
+      border-radius: 16px;
+      padding: 36px 32px;
+      max-width: 580px;
+      width: 90%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      background: rgba(46, 125, 50, 0.2);
+      border: 1px solid #2e7d32;
+      color: #4caf50;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      font-family: monospace;
+    }
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4caf50;
+      animation: pulse-dot 1.5s infinite;
+    }
+    @keyframes pulse-dot {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 24px;
+      color: #FFFFFF;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    p {
+      color: #AAAAAA;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 0 0 22px 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 14px;
+      background: #262626;
+      color: #C2A24F;
+      border: 1px solid #3d3d3d;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 12px;
+      font-family: monospace;
+      transition: all 0.2s;
+    }
+    .btn:hover {
+      background: #D32F2F;
+      color: #FFFFFF;
+      border-color: #D32F2F;
+    }
+    .btn-primary {
+      background: #D32F2F;
+      color: #FFFFFF;
+      border-color: #D32F2F;
+      grid-column: span 2;
+      font-size: 13px;
+    }
+    .btn-primary:hover {
+      background: #B71C1C;
+    }
+    .footer {
+      border-top: 1px solid #2a2a2a;
+      padding-top: 16px;
+      font-size: 12px;
+      color: #888;
+      line-height: 1.5;
+    }
+    .footer strong {
+      color: #FFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge"><span class="pulse"></span> Live & Operational • Render</div>
+    <h1>MAHSR Connect Backend API</h1>
+    <p>High-Speed Bullet Train Digital Operations Engine (Mumbai–Ahmedabad High-Speed Rail Corridor). Serving real-time telemetry, Server-Sent Events (SSE), and cryptographic HMAC-SHA256 ticketing.</p>
+    
+    <div class="grid">
+      <a href="/docs" class="btn btn-primary">📖 Open Interactive Swagger API Docs (/docs)</a>
+      <a href="/health" class="btn">🩺 Health Check (/health)</a>
+      <a href="/api/stations" class="btn">🚉 Corridor Stations</a>
+      <a href="/api/trains/search?origin=BKC&destination=ADI" class="btn">🚅 Search Bullet Trains</a>
+      <a href="/api/stream/events" class="btn">⚡ Real-Time SSE Stream</a>
+    </div>
+
+    <div class="footer">
+      💡 <strong>Architecture Note:</strong> This Render service hosts the <strong>Python FastAPI Telemetry Backend</strong>. The interactive passenger interface is deployed on <strong>Vercel</strong> pointing to this backend.
+    </div>
+  </div>
+</body>
+</html>""")
 
 
 @app.get("/api")
