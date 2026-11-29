@@ -1,0 +1,45 @@
+{
+  "corridor": "Mumbai - Ahmedabad High-Speed Rail Corridor",
+  "stations_km": {
+    "BKC": 0.0,
+    "THN": 24.0,
+    "VRR": 60.0,
+    "BSR": 100.0,
+    "VPI": 162.0,
+    "BLM": 213.0,
+    "SRT": 263.0,
+    "BRC": 320.0,
+    "BDQ": 393.0,
+    "AND": 441.0,
+    "ADI": 495.0,
+    "SBT": 508.0
+  },
+  "tariff": {
+    "STANDARD": {
+      "coaches": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "base": 200.0,
+      "rate": 5.5,
+      "min_fare": 300.0
+    },
+    "EXECUTIVE": {
+      "coaches": [
+        "E1"
+      ],
+      "base": 450.0,
+      "rate": 9.0,
+      "min_fare": 600.0
+    }
+  },
+  "service_multipliers": {
+    "ALL_STOP": 1.0,
+    "RAPID": 1.15
+  }
+}

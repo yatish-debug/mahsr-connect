@@ -1,0 +1,356 @@
+[
+  {
+    "train_id": "MAHSR-EX-101",
+    "train_name": "Crimson Shinkansen Express",
+    "corridor": "Mumbai - Ahmedabad High-Speed Rail Corridor",
+    "service_type": "RAPID",
+    "departure_time": "06:00",
+    "arrival_time": "08:07",
+    "duration": "2h 07m",
+    "fares": {
+      "EXECUTIVE": 5780,
+      "STANDARD": 3440
+    },
+    "assigned_platform": "1",
+    "boarding_gate": "Gate 3A",
+    "coach_stopping_zones": {
+      "E1": "Zone A1",
+      "C1": "Zone B2",
+      "C2": "Zone C3"
+    },
+    "live_status": "On Time",
+    "delay_minutes": 0,
+    "current_station_index": 0,
+    "next_station": "Thane (THN)",
+    "next_station_eta": "06:10",
+    "speed_kmh": 320,
+    "stations": [
+      {
+        "station_code": "BKC",
+        "station_name": "Mumbai (Bandra Kurla Complex)",
+        "arrival_time": "--:--",
+        "departure_time": "06:00",
+        "halt_mins": 0,
+        "distance_km": 0.0,
+        "platform": "Platform 1"
+      },
+      {
+        "station_code": "THN",
+        "station_name": "Thane",
+        "arrival_time": "06:10",
+        "departure_time": "06:12",
+        "halt_mins": 2,
+        "distance_km": 24.0,
+        "platform": "Platform 1"
+      },
+      {
+        "station_code": "VRR",
+        "station_name": "Virar",
+        "arrival_time": "06:22",
+        "departure_time": "06:24",
+        "halt_mins": 2,
+        "distance_km": 60.0,
+        "platform": "Platform 2"
+      },
+      {
+        "station_code": "BSR",
+        "station_name": "Boisar",
+        "arrival_time": "06:34",
+        "departure_time": "06:36",
+        "halt_mins": 2,
+        "distance_km": 100.0,
+        "platform": "Platform 1"
+      },
+      {
+        "station_code": "VPI",
+        "station_name": "Vapi",
+        "arrival_time": "06:49",
+        "departure_time": "06:51",
+        "halt_mins": 2,
+        "distance_km": 162.0,
+        "platform": "Platform 3"
+      },
+      {
+        "station_code": "BLM",
+        "station_name": "Bilimora",
+        "arrival_time": "07:01",
+        "departure_time": "07:03",
+        "halt_mins": 2,
+        "distance_km": 213.0,
+        "platform": "Platform 1"
+      },
+      {
+        "station_code": "SRT",
+        "station_name": "Surat",
+        "arrival_time": "07:15",
+        "departure_time": "07:18",
+        "halt_mins": 3,
+        "distance_km": 263.0,
+        "platform": "Platform 2"
+      },
+      {
+        "station_code": "BRC",
+        "station_name": "Bharuch",
+        "arrival_time": "07:31",
+        "departure_time": "07:33",
+        "halt_mins": 2,
+        "distance_km": 320.0,
+        "platform": "Platform 2"
+      },
+      {
+        "station_code": "BDQ",
+        "station_name": "Vadodara",
+        "arrival_time": "07:47",
+        "departure_time": "07:50",
+        "halt_mins": 3,
+        "distance_km": 393.0,
+        "platform": "Platform 3"
+      },
+      {
+        "station_code": "AND",
+        "station_name": "Anand / Nadiad",
+        "arrival_time": "08:00",
+        "departure_time": "08:02",
+        "halt_mins": 2,
+        "distance_km": 441.0,
+        "platform": "Platform 2"
+      },
+      {
+        "station_code": "ADI",
+        "station_name": "Ahmedabad (Kalupur)",
+        "arrival_time": "08:14",
+        "departure_time": "08:16",
+        "halt_mins": 2,
+        "distance_km": 495.0,
+        "platform": "Platform 1"
+      },
+      {
+        "station_code": "SBT",
+        "station_name": "Sabarmati",
+        "arrival_time": "08:20",
+        "departure_time": "--:--",
+        "halt_mins": 0,
+        "distance_km": 508.0,
+        "platform": "Platform 4"
+      }
+    ]
+  },
+  {
+    "train_id": "MAHSR-EX-102",
+    "train_name": "Graphite Speedstar (All-Stops)",
+    "corridor": "Mumbai - Ahmedabad High-Speed Rail Corridor",
+    "service_type": "ALL_STOP",
+    "departure_time": "07:15",
+    "arrival_time": "10:15",
+    "duration": "3h 00m",
+    "fares": {
+      "EXECUTIVE": 5020,
+      "STANDARD": 2990
+    },
+    "assigned_platform": "2",
+    "boarding_gate": "Gate 1B",
+    "coach_stopping_zones": {
+      "E1": "Zone A2",
+      "C1": "Zone B1",
+      "C2": "Zone C2"
+    },
+    "live_status": "On Time",
+    "delay_minutes": 0,
+    "current_station_index": 0,
+    "next_station": "Thane (THN)",
+    "next_station_eta": "07:27",
+    "speed_kmh": 320,
+    "stations": [
+      {
+        "station_code": "BKC",
+        "station_name": "Mumbai (Bandra Kurla Complex)",
+        "arrival_time": "--:--",
+        "departure_time": "07:15",
+        "halt_mins": 0,
+        "distance_km": 0.0,
+        "platform": "Platform 2"
+      },
+      {
+        "station_code": "THN",
+        "station_name": "Thane",
+        "arrival_time": "07:27",
+        "departure_time": "07:29",
+        "halt_mins": 2,
+        "distance_km": 24.0,
+        "platform": "Platform 1"
+      },
+      {
+        "station_code": "VRR",
+        "station_name": "Virar",
+        "arrival_time": "07:41",
+        "departure_time": "07:43",
+        "halt_mins": 2,
+        "distance_km": 60.0,
+        "platform": "Platform 2"
+      },
+      {
+        "station_code": "BSR",
+        "station_name": "Boisar",
+        "arrival_time": "07:56",
+        "departure_time": "07:58",
+        "halt_mins": 2,
+        "distance_km": 100.0,
+        "platform": "Platform 1"
+      },
+      {
+        "station_code": "VPI",
+        "station_name": "Vapi",
+        "arrival_time": "08:18",
+        "departure_time": "08:20",
+        "halt_mins": 2,
+        "distance_km": 162.0,
+        "platform": "Platform 3"
+      },
+      {
+        "station_code": "BLM",
+        "station_name": "Bilimora",
+        "arrival_time": "08:34",
+        "departure_time": "08:36",
+        "halt_mins": 2,
+        "distance_km": 213.0,
+        "platform": "Platform 1"
+      },
+      {
+        "station_code": "SRT",
+        "station_name": "Surat",
+        "arrival_time": "08:54",
+        "departure_time": "08:57",
+        "halt_mins": 3,
+        "distance_km": 263.0,
+        "platform": "Platform 2"
+      },
+      {
+        "station_code": "BRC",
+        "station_name": "Bharuch",
+        "arrival_time": "09:18",
+        "departure_time": "09:20",
+        "halt_mins": 2,
+        "distance_km": 320.0,
+        "platform": "Platform 2"
+      },
+      {
+        "station_code": "BDQ",
+        "station_name": "Vadodara",
+        "arrival_time": "09:39",
+        "departure_time": "09:42",
+        "halt_mins": 3,
+        "distance_km": 393.0,
+        "platform": "Platform 1"
+      },
+      {
+        "station_code": "AND",
+        "station_name": "Anand / Nadiad",
+        "arrival_time": "09:55",
+        "departure_time": "09:57",
+        "halt_mins": 2,
+        "distance_km": 441.0,
+        "platform": "Platform 2"
+      },
+      {
+        "station_code": "ADI",
+        "station_name": "Ahmedabad (Kalupur)",
+        "arrival_time": "10:10",
+        "departure_time": "10:13",
+        "halt_mins": 3,
+        "distance_km": 495.0,
+        "platform": "Platform 4"
+      },
+      {
+        "station_code": "SBT",
+        "station_name": "Sabarmati",
+        "arrival_time": "10:15",
+        "departure_time": "--:--",
+        "halt_mins": 0,
+        "distance_km": 508.0,
+        "platform": "Platform 1"
+      }
+    ]
+  },
+  {
+    "train_id": "MAHSR-EX-201",
+    "train_name": "Gujarat High-Speed Morning Shuttle",
+    "corridor": "Mumbai - Ahmedabad High-Speed Rail Corridor",
+    "service_type": "ALL_STOP",
+    "departure_time": "08:30",
+    "arrival_time": "09:45",
+    "duration": "1h 15m",
+    "fares": {
+      "EXECUTIVE": 2650,
+      "STANDARD": 1550
+    },
+    "assigned_platform": "3",
+    "boarding_gate": "Gate 2C",
+    "coach_stopping_zones": {
+      "E1": "Zone A1",
+      "C1": "Zone B1",
+      "C2": "Zone C1"
+    },
+    "live_status": "On Time",
+    "delay_minutes": 0,
+    "current_station_index": 0,
+    "next_station": "Bharuch (BRC)",
+    "next_station_eta": "08:52",
+    "speed_kmh": 320,
+    "stations": [
+      {
+        "station_code": "SRT",
+        "station_name": "Surat",
+        "arrival_time": "--:--",
+        "departure_time": "08:30",
+        "halt_mins": 0,
+        "distance_km": 263.0,
+        "platform": "Platform 3"
+      },
+      {
+        "station_code": "BRC",
+        "station_name": "Bharuch",
+        "arrival_time": "08:52",
+        "departure_time": "08:54",
+        "halt_mins": 2,
+        "distance_km": 320.0,
+        "platform": "Platform 1"
+      },
+      {
+        "station_code": "BDQ",
+        "station_name": "Vadodara",
+        "arrival_time": "09:12",
+        "departure_time": "09:14",
+        "halt_mins": 2,
+        "distance_km": 393.0,
+        "platform": "Platform 2"
+      },
+      {
+        "station_code": "AND",
+        "station_name": "Anand / Nadiad",
+        "arrival_time": "09:27",
+        "departure_time": "09:29",
+        "halt_mins": 2,
+        "distance_km": 441.0,
+        "platform": "Platform 1"
+      },
+      {
+        "station_code": "ADI",
+        "station_name": "Ahmedabad (Kalupur)",
+        "arrival_time": "09:42",
+        "departure_time": "09:45",
+        "halt_mins": 3,
+        "distance_km": 495.0,
+        "platform": "Platform 2"
+      },
+      {
+        "station_code": "SBT",
+        "station_name": "Sabarmati",
+        "arrival_time": "09:45",
+        "departure_time": "--:--",
+        "halt_mins": 0,
+        "distance_km": 508.0,
+        "platform": "Platform 1"
+      }
+    ]
+  }
+]

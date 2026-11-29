@@ -1,0 +1,33 @@
+{
+  "MAHSR-984210": [
+    {
+      "notification_id": "NOTIF-01",
+      "booking_id": "MAHSR-984210",
+      "category": "DEPARTURE_REMINDER",
+      "accent_color": "#D32F2F",
+      "title": "Departure Reminder",
+      "message": "Your train departs in 30 minutes.",
+      "metadata": {
+        "gate": "Gate 3A",
+        "platform": "1",
+        "station": "BKC"
+      },
+      "timestamp": "2026-11-29T09:59:11.665475Z",
+      "read": false
+    },
+    {
+      "notification_id": "NOTIF-02",
+      "booking_id": "MAHSR-984210",
+      "category": "BOARDING_CALL",
+      "accent_color": "#C2A24F",
+      "title": "Boarding Call",
+      "message": "Proceed to Platform [ 1 ].",
+      "metadata": {
+        "zone": "Zone A1",
+        "gate": "Gate 3A"
+      },
+      "timestamp": "2026-11-29T09:59:11.665495Z",
+      "read": false
+    }
+  ]
+}

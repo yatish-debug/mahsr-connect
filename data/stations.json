@@ -1,0 +1,155 @@
+[
+  {
+    "station_code": "BKC",
+    "station_name": "Mumbai (Bandra Kurla Complex)",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "distance_from_origin_km": 0.0,
+    "platforms_count": 6,
+    "is_terminal": true,
+    "intermodal_connections": [
+      "Mumbai Metro Line 2B",
+      "BKC Underground Concourse",
+      "Chhatrapati Shivaji Maharaj Airport Express"
+    ]
+  },
+  {
+    "station_code": "THN",
+    "station_name": "Thane",
+    "city": "Thane",
+    "state": "Maharashtra",
+    "distance_from_origin_km": 24.0,
+    "platforms_count": 4,
+    "is_terminal": false,
+    "intermodal_connections": [
+      "Central Railway Commuter Link",
+      "Thane Metro"
+    ]
+  },
+  {
+    "station_code": "VRR",
+    "station_name": "Virar",
+    "city": "Virar",
+    "state": "Maharashtra",
+    "distance_from_origin_km": 60.0,
+    "platforms_count": 4,
+    "is_terminal": false,
+    "intermodal_connections": [
+      "Western Railway Suburbs",
+      "Virar Bus Terminal"
+    ]
+  },
+  {
+    "station_code": "BSR",
+    "station_name": "Boisar",
+    "city": "Boisar",
+    "state": "Maharashtra",
+    "distance_from_origin_km": 100.0,
+    "platforms_count": 2,
+    "is_terminal": false,
+    "intermodal_connections": [
+      "Tarapur Industrial Transit Hub"
+    ]
+  },
+  {
+    "station_code": "VPI",
+    "station_name": "Vapi",
+    "city": "Vapi",
+    "state": "Gujarat",
+    "distance_from_origin_km": 162.0,
+    "platforms_count": 4,
+    "is_terminal": false,
+    "intermodal_connections": [
+      "Vapi GIDC Transit Concourse"
+    ]
+  },
+  {
+    "station_code": "BLM",
+    "station_name": "Bilimora",
+    "city": "Bilimora",
+    "state": "Gujarat",
+    "distance_from_origin_km": 213.0,
+    "platforms_count": 2,
+    "is_terminal": false,
+    "intermodal_connections": [
+      "Navsari District feeder network"
+    ]
+  },
+  {
+    "station_code": "SRT",
+    "station_name": "Surat",
+    "city": "Surat",
+    "state": "Gujarat",
+    "distance_from_origin_km": 263.0,
+    "platforms_count": 6,
+    "is_terminal": false,
+    "intermodal_connections": [
+      "Surat Metro Line 1",
+      "Diamond Bourse Direct Shuttle"
+    ]
+  },
+  {
+    "station_code": "BRC",
+    "station_name": "Bharuch",
+    "city": "Bharuch",
+    "state": "Gujarat",
+    "distance_from_origin_km": 320.0,
+    "platforms_count": 2,
+    "is_terminal": false,
+    "intermodal_connections": [
+      "Narmada Link Bus Terminal"
+    ]
+  },
+  {
+    "station_code": "BDQ",
+    "station_name": "Vadodara",
+    "city": "Vadodara",
+    "state": "Gujarat",
+    "distance_from_origin_km": 393.0,
+    "platforms_count": 6,
+    "is_terminal": false,
+    "intermodal_connections": [
+      "Vadodara Central Railway Interchange",
+      "BRTS Transit Loop"
+    ]
+  },
+  {
+    "station_code": "AND",
+    "station_name": "Anand / Nadiad",
+    "city": "Anand",
+    "state": "Gujarat",
+    "distance_from_origin_km": 441.0,
+    "platforms_count": 2,
+    "is_terminal": false,
+    "intermodal_connections": [
+      "Amul Dairy Highway Feeder"
+    ]
+  },
+  {
+    "station_code": "ADI",
+    "station_name": "Ahmedabad (Kalupur)",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "distance_from_origin_km": 495.0,
+    "platforms_count": 8,
+    "is_terminal": false,
+    "intermodal_connections": [
+      "Ahmedabad Metro East-West Line",
+      "Kalupur Railway Junction",
+      "BRTS Hub"
+    ]
+  },
+  {
+    "station_code": "SBT",
+    "station_name": "Sabarmati",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "distance_from_origin_km": 508.0,
+    "platforms_count": 6,
+    "is_terminal": true,
+    "intermodal_connections": [
+      "Sabarmati Multimodal Hub",
+      "Metro North-South Line"
+    ]
+  }
+]

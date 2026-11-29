@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --mahsr-crimson: #D32F2F;
+  --mahsr-obsidian: #1C1C1C;
+  --mahsr-alabaster: #F8F0E6;
+  --mahsr-gold: #C2A24F;
+  --mahsr-silver: #AAAAAA;
+  --mahsr-ruby: #B71C1C;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: var(--mahsr-alabaster);
+  color: var(--mahsr-obsidian);
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar matching palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1C1C1C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #AAAAAA;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C2A24F;
+}
+
+/* Precision structural hairline grid */
+.hero-track-lines {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(170, 170, 170, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(170, 170, 170, 0.05) 1px, transparent 1px);
+}
+
+.transit-ease {
+  transition: all 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Seat states */
+.seat-available {
+  border: 1.5px solid #F8F0E6;
+  background: transparent;
+  color: #F8F0E6;
+}
+
+.seat-available:hover {
+  border-color: #C2A24F;
+  color: #C2A24F;
+  background: rgba(194, 162, 79, 0.1);
+}
+
+.seat-selected {
+  background: #C2A24F !important;
+  color: #1C1C1C !important;
+  border-color: #C2A24F !important;
+  font-weight: 700;
+}
+
+.seat-booked {
+  background: #AAAAAA !important;
+  color: #1C1C1C !important;
+  border-color: #AAAAAA !important;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.seat-accessible {
+  border: 2px solid #D32F2F !important;
+  color: #D32F2F !important;
+  background: rgba(211, 47, 47, 0.05);
+}
+
+.seat-accessible:hover {
+  background: rgba(211, 47, 47, 0.2);
+}

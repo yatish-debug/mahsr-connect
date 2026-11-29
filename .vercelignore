@@ -1,0 +1,18 @@
+# Python backend files
+__pycache__/
+*.pyc
+*.py
+data/
+routers/
+unslop/
+requirements.txt
+render.yaml
+Procfile
+runtime.txt
+test_backend.py
+MAHSR_Connect_Official_Hackathon_Submission_Report.pdf
+
+# Git and OS files
+.git/
+.DS_Store
+Thumbs.db

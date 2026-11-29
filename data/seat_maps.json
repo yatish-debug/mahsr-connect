@@ -1,0 +1,2336 @@
+{
+  "MAHSR-EX-101": {
+    "E1": {
+      "train_id": "MAHSR-EX-101",
+      "coach_id": "E1",
+      "coach_class": "EXECUTIVE",
+      "travel_direction": "FORWARD",
+      "amenities": {
+        "doors": [
+          1,
+          6
+        ],
+        "luggage_racks": [
+          1,
+          6
+        ],
+        "washrooms": [
+          1
+        ],
+        "attendant_station": [
+          1
+        ]
+      },
+      "seats": [
+        {
+          "seat_number": "1A",
+          "row": 1,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1B",
+          "row": 1,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1C",
+          "row": 1,
+          "col": "C",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "1D",
+          "row": 1,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2A",
+          "row": 2,
+          "col": "A",
+          "type": "ACCESSIBLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2B",
+          "row": 2,
+          "col": "B",
+          "type": "ACCESSIBLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2C",
+          "row": 2,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2D",
+          "row": 2,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3A",
+          "row": 3,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "3B",
+          "row": 3,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3C",
+          "row": 3,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3D",
+          "row": 3,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "4A",
+          "row": 4,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4B",
+          "row": 4,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4C",
+          "row": 4,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4D",
+          "row": 4,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5A",
+          "row": 5,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5B",
+          "row": 5,
+          "col": "B",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "5C",
+          "row": 5,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5D",
+          "row": 5,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6A",
+          "row": 6,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6B",
+          "row": 6,
+          "col": "B",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6C",
+          "row": 6,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6D",
+          "row": 6,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        }
+      ]
+    },
+    "C1": {
+      "train_id": "MAHSR-EX-101",
+      "coach_id": "C1",
+      "coach_class": "STANDARD",
+      "travel_direction": "FORWARD",
+      "amenities": {
+        "doors": [
+          1,
+          8
+        ],
+        "luggage_racks": [
+          1,
+          8
+        ],
+        "washrooms": [
+          1
+        ],
+        "attendant_station": [
+          8
+        ]
+      },
+      "seats": [
+        {
+          "seat_number": "1A",
+          "row": 1,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1B",
+          "row": 1,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1C",
+          "row": 1,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1D",
+          "row": 1,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2A",
+          "row": 2,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2B",
+          "row": 2,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2C",
+          "row": 2,
+          "col": "C",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "2D",
+          "row": 2,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3A",
+          "row": 3,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3B",
+          "row": 3,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3C",
+          "row": 3,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3D",
+          "row": 3,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4A",
+          "row": 4,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "4B",
+          "row": 4,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4C",
+          "row": 4,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4D",
+          "row": 4,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5A",
+          "row": 5,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5B",
+          "row": 5,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5C",
+          "row": 5,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5D",
+          "row": 5,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6A",
+          "row": 6,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6B",
+          "row": 6,
+          "col": "B",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6C",
+          "row": 6,
+          "col": "C",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6D",
+          "row": 6,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7A",
+          "row": 7,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7B",
+          "row": 7,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7C",
+          "row": 7,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7D",
+          "row": 7,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8A",
+          "row": 8,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8B",
+          "row": 8,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8C",
+          "row": 8,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8D",
+          "row": 8,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        }
+      ]
+    },
+    "C2": {
+      "train_id": "MAHSR-EX-101",
+      "coach_id": "C2",
+      "coach_class": "STANDARD",
+      "travel_direction": "FORWARD",
+      "amenities": {
+        "doors": [
+          1,
+          8
+        ],
+        "luggage_racks": [
+          1,
+          8
+        ],
+        "washrooms": [
+          1
+        ],
+        "attendant_station": [
+          8
+        ]
+      },
+      "seats": [
+        {
+          "seat_number": "1A",
+          "row": 1,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1B",
+          "row": 1,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1C",
+          "row": 1,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1D",
+          "row": 1,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2A",
+          "row": 2,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2B",
+          "row": 2,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2C",
+          "row": 2,
+          "col": "C",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "2D",
+          "row": 2,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3A",
+          "row": 3,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3B",
+          "row": 3,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3C",
+          "row": 3,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3D",
+          "row": 3,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4A",
+          "row": 4,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "4B",
+          "row": 4,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4C",
+          "row": 4,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4D",
+          "row": 4,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5A",
+          "row": 5,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5B",
+          "row": 5,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5C",
+          "row": 5,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5D",
+          "row": 5,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6A",
+          "row": 6,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6B",
+          "row": 6,
+          "col": "B",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6C",
+          "row": 6,
+          "col": "C",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6D",
+          "row": 6,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7A",
+          "row": 7,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7B",
+          "row": 7,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7C",
+          "row": 7,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7D",
+          "row": 7,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8A",
+          "row": 8,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8B",
+          "row": 8,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8C",
+          "row": 8,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8D",
+          "row": 8,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        }
+      ]
+    }
+  },
+  "MAHSR-EX-102": {
+    "E1": {
+      "train_id": "MAHSR-EX-102",
+      "coach_id": "E1",
+      "coach_class": "EXECUTIVE",
+      "travel_direction": "FORWARD",
+      "amenities": {
+        "doors": [
+          1,
+          6
+        ],
+        "luggage_racks": [
+          1,
+          6
+        ],
+        "washrooms": [
+          1
+        ],
+        "attendant_station": [
+          1
+        ]
+      },
+      "seats": [
+        {
+          "seat_number": "1A",
+          "row": 1,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1B",
+          "row": 1,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1C",
+          "row": 1,
+          "col": "C",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "1D",
+          "row": 1,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2A",
+          "row": 2,
+          "col": "A",
+          "type": "ACCESSIBLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2B",
+          "row": 2,
+          "col": "B",
+          "type": "ACCESSIBLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2C",
+          "row": 2,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2D",
+          "row": 2,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3A",
+          "row": 3,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "3B",
+          "row": 3,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3C",
+          "row": 3,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3D",
+          "row": 3,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "4A",
+          "row": 4,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4B",
+          "row": 4,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4C",
+          "row": 4,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4D",
+          "row": 4,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5A",
+          "row": 5,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5B",
+          "row": 5,
+          "col": "B",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "5C",
+          "row": 5,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5D",
+          "row": 5,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6A",
+          "row": 6,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6B",
+          "row": 6,
+          "col": "B",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6C",
+          "row": 6,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6D",
+          "row": 6,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        }
+      ]
+    },
+    "C1": {
+      "train_id": "MAHSR-EX-102",
+      "coach_id": "C1",
+      "coach_class": "STANDARD",
+      "travel_direction": "FORWARD",
+      "amenities": {
+        "doors": [
+          1,
+          8
+        ],
+        "luggage_racks": [
+          1,
+          8
+        ],
+        "washrooms": [
+          1
+        ],
+        "attendant_station": [
+          8
+        ]
+      },
+      "seats": [
+        {
+          "seat_number": "1A",
+          "row": 1,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1B",
+          "row": 1,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1C",
+          "row": 1,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1D",
+          "row": 1,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2A",
+          "row": 2,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2B",
+          "row": 2,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2C",
+          "row": 2,
+          "col": "C",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "2D",
+          "row": 2,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3A",
+          "row": 3,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3B",
+          "row": 3,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3C",
+          "row": 3,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3D",
+          "row": 3,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4A",
+          "row": 4,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "4B",
+          "row": 4,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4C",
+          "row": 4,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4D",
+          "row": 4,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5A",
+          "row": 5,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5B",
+          "row": 5,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5C",
+          "row": 5,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5D",
+          "row": 5,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6A",
+          "row": 6,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6B",
+          "row": 6,
+          "col": "B",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6C",
+          "row": 6,
+          "col": "C",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6D",
+          "row": 6,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7A",
+          "row": 7,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7B",
+          "row": 7,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7C",
+          "row": 7,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7D",
+          "row": 7,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8A",
+          "row": 8,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8B",
+          "row": 8,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8C",
+          "row": 8,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8D",
+          "row": 8,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        }
+      ]
+    },
+    "C2": {
+      "train_id": "MAHSR-EX-102",
+      "coach_id": "C2",
+      "coach_class": "STANDARD",
+      "travel_direction": "FORWARD",
+      "amenities": {
+        "doors": [
+          1,
+          8
+        ],
+        "luggage_racks": [
+          1,
+          8
+        ],
+        "washrooms": [
+          1
+        ],
+        "attendant_station": [
+          8
+        ]
+      },
+      "seats": [
+        {
+          "seat_number": "1A",
+          "row": 1,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1B",
+          "row": 1,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1C",
+          "row": 1,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1D",
+          "row": 1,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2A",
+          "row": 2,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2B",
+          "row": 2,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2C",
+          "row": 2,
+          "col": "C",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "2D",
+          "row": 2,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3A",
+          "row": 3,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3B",
+          "row": 3,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3C",
+          "row": 3,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3D",
+          "row": 3,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4A",
+          "row": 4,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "4B",
+          "row": 4,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4C",
+          "row": 4,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4D",
+          "row": 4,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5A",
+          "row": 5,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5B",
+          "row": 5,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5C",
+          "row": 5,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5D",
+          "row": 5,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6A",
+          "row": 6,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6B",
+          "row": 6,
+          "col": "B",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6C",
+          "row": 6,
+          "col": "C",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6D",
+          "row": 6,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7A",
+          "row": 7,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7B",
+          "row": 7,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7C",
+          "row": 7,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7D",
+          "row": 7,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8A",
+          "row": 8,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8B",
+          "row": 8,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8C",
+          "row": 8,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8D",
+          "row": 8,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        }
+      ]
+    }
+  },
+  "MAHSR-EX-201": {
+    "E1": {
+      "train_id": "MAHSR-EX-201",
+      "coach_id": "E1",
+      "coach_class": "EXECUTIVE",
+      "travel_direction": "FORWARD",
+      "amenities": {
+        "doors": [
+          1,
+          6
+        ],
+        "luggage_racks": [
+          1,
+          6
+        ],
+        "washrooms": [
+          1
+        ],
+        "attendant_station": [
+          1
+        ]
+      },
+      "seats": [
+        {
+          "seat_number": "1A",
+          "row": 1,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1B",
+          "row": 1,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1C",
+          "row": 1,
+          "col": "C",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "1D",
+          "row": 1,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2A",
+          "row": 2,
+          "col": "A",
+          "type": "ACCESSIBLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2B",
+          "row": 2,
+          "col": "B",
+          "type": "ACCESSIBLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2C",
+          "row": 2,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2D",
+          "row": 2,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3A",
+          "row": 3,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "3B",
+          "row": 3,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3C",
+          "row": 3,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3D",
+          "row": 3,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "4A",
+          "row": 4,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4B",
+          "row": 4,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4C",
+          "row": 4,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4D",
+          "row": 4,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5A",
+          "row": 5,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5B",
+          "row": 5,
+          "col": "B",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "5C",
+          "row": 5,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5D",
+          "row": 5,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6A",
+          "row": 6,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6B",
+          "row": 6,
+          "col": "B",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6C",
+          "row": 6,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6D",
+          "row": 6,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        }
+      ]
+    },
+    "C1": {
+      "train_id": "MAHSR-EX-201",
+      "coach_id": "C1",
+      "coach_class": "STANDARD",
+      "travel_direction": "FORWARD",
+      "amenities": {
+        "doors": [
+          1,
+          8
+        ],
+        "luggage_racks": [
+          1,
+          8
+        ],
+        "washrooms": [
+          1
+        ],
+        "attendant_station": [
+          8
+        ]
+      },
+      "seats": [
+        {
+          "seat_number": "1A",
+          "row": 1,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1B",
+          "row": 1,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1C",
+          "row": 1,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1D",
+          "row": 1,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2A",
+          "row": 2,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2B",
+          "row": 2,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2C",
+          "row": 2,
+          "col": "C",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "2D",
+          "row": 2,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3A",
+          "row": 3,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3B",
+          "row": 3,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3C",
+          "row": 3,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3D",
+          "row": 3,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4A",
+          "row": 4,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "4B",
+          "row": 4,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4C",
+          "row": 4,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4D",
+          "row": 4,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5A",
+          "row": 5,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5B",
+          "row": 5,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5C",
+          "row": 5,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5D",
+          "row": 5,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6A",
+          "row": 6,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6B",
+          "row": 6,
+          "col": "B",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6C",
+          "row": 6,
+          "col": "C",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6D",
+          "row": 6,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7A",
+          "row": 7,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7B",
+          "row": 7,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7C",
+          "row": 7,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7D",
+          "row": 7,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8A",
+          "row": 8,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8B",
+          "row": 8,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8C",
+          "row": 8,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8D",
+          "row": 8,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        }
+      ]
+    },
+    "C2": {
+      "train_id": "MAHSR-EX-201",
+      "coach_id": "C2",
+      "coach_class": "STANDARD",
+      "travel_direction": "FORWARD",
+      "amenities": {
+        "doors": [
+          1,
+          8
+        ],
+        "luggage_racks": [
+          1,
+          8
+        ],
+        "washrooms": [
+          1
+        ],
+        "attendant_station": [
+          8
+        ]
+      },
+      "seats": [
+        {
+          "seat_number": "1A",
+          "row": 1,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1B",
+          "row": 1,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1C",
+          "row": 1,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "1D",
+          "row": 1,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2A",
+          "row": 2,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2B",
+          "row": 2,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "2C",
+          "row": 2,
+          "col": "C",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "2D",
+          "row": 2,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3A",
+          "row": 3,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3B",
+          "row": 3,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3C",
+          "row": 3,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "3D",
+          "row": 3,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4A",
+          "row": 4,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "4B",
+          "row": 4,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4C",
+          "row": 4,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "4D",
+          "row": 4,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5A",
+          "row": 5,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5B",
+          "row": 5,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5C",
+          "row": 5,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "5D",
+          "row": 5,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6A",
+          "row": 6,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "6B",
+          "row": 6,
+          "col": "B",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6C",
+          "row": 6,
+          "col": "C",
+          "type": "AISLE",
+          "status": "BOOKED",
+          "booking_id": "MAHSR-SYSTEM-SEEDED"
+        },
+        {
+          "seat_number": "6D",
+          "row": 6,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7A",
+          "row": 7,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7B",
+          "row": 7,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7C",
+          "row": 7,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "7D",
+          "row": 7,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8A",
+          "row": 8,
+          "col": "A",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8B",
+          "row": 8,
+          "col": "B",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8C",
+          "row": 8,
+          "col": "C",
+          "type": "AISLE",
+          "status": "AVAILABLE",
+          "booking_id": null
+        },
+        {
+          "seat_number": "8D",
+          "row": 8,
+          "col": "D",
+          "type": "WINDOW",
+          "status": "AVAILABLE",
+          "booking_id": null
+        }
+      ]
+    }
+  }
+}

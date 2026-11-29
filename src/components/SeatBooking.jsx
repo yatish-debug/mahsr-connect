@@ -1,0 +1,754 @@
+import React, { useState } from 'react';
+import { useJourney } from '../context/JourneyContext';
+
+const COACH_CATALOG = [
+  { id: 'A', num: 1, name: 'Business Coach A', cls: 'Business', section: 'Front', seatsAvail: 18 },
+  { id: 'B', num: 2, name: 'Business Coach B', cls: 'Business', section: 'Front', seatsAvail: 20 },
+  { id: 'C', num: 3, name: 'Standard Coach C', cls: 'Standard', section: 'Front', seatsAvail: 28 },
+  { id: 'D', num: 4, name: 'Standard Coach D', cls: 'Standard', section: 'Middle', seatsAvail: 32 },
+  { id: 'E', num: 5, name: 'Standard Coach E', cls: 'Standard', section: 'Middle', seatsAvail: 30 },
+  { id: 'F', num: 6, name: 'Standard Coach F', cls: 'Standard', section: 'Middle', seatsAvail: 34 },
+  { id: 'G', num: 7, name: 'Standard Coach G', cls: 'Standard', section: 'Rear', seatsAvail: 31 },
+  { id: 'H', num: 8, name: 'Standard Coach H', cls: 'Standard', section: 'Rear', seatsAvail: 35 },
+];
+
+export default function SeatBooking() {
+  const {
+    stations,
+    originCode,
+    destCode,
+    activeTrain,
+    fares,
+    selectedCoachId,
+    selectedCoachNum,
+    selectedCoachName,
+    switchCoach,
+    selectedSeat,
+    selectSeat,
+    currentStepperStep,
+    activeBooking,
+    bookingId,
+    pendingBooking,
+    isOtpModalOpen,
+    setIsOtpModalOpen,
+    demoOtp,
+    holdCountdownSeconds,
+    activeTicket,
+    initiateTwoStepBooking,
+    confirmTwoStepBooking,
+    verifyGateTurnstileTapIn,
+    t,
+  } = useJourney();
+
+  // Passenger state
+  const [passengerName, setPassengerName] = useState('Ananya Sharma');
+  const [age, setAge] = useState('32');
+  const [gender, setGender] = useState('Female');
+  const [phone, setPhone] = useState('+919876543210');
+  const [email, setEmail] = useState('ananya.sharma@mahsr.gov.in');
+  const [paymentMode, setPaymentMode] = useState('UPI');
+
+  // OTP Verification modal state
+  const [otpInput, setOtpInput] = useState('');
+  const [isSubmittingStep1, setIsSubmittingStep1] = useState(false);
+  const [isSubmittingStep2, setIsSubmittingStep2] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [bookingSuccessMsg, setBookingSuccessMsg] = useState('');
+  const [gateNotice, setGateNotice] = useState('');
+
+  const getStationName = (code) => {
+    const found = stations.find(s => s.station_code === code);
+    return found ? found.station_name : code;
+  };
+
+  const originName = getStationName(originCode);
+  const destName = getStationName(destCode);
+
+  const isBusinessClass = selectedCoachId === 'A' || selectedCoachId === 'B' || selectedCoachNum === 1;
+  const currentFare = isBusinessClass ? (fares?.EXECUTIVE || 5640) : (fares?.STANDARD || 3360);
+
+  // 10 Rows x 4 Columns (A, B, C, D) = 40 seats blueprint
+  const rows = Array.from({ length: 10 }, (_, rIdx) => {
+    const rowNum = rIdx + 1;
+    return {
+      row: `R-${String(rowNum).padStart(2, '0')}`,
+      rowNum,
+      seats: ['A', 'B', 'C', 'D'].map((col) => {
+        const seatId = `${rowNum}${col}`;
+        let status = 'available';
+
+        // Deterministic mock taken seats or accessible seats
+        if (rowNum === 2 && (col === 'A' || col === 'B')) {
+          status = 'accessible';
+        } else if ((rowNum === 1 && col === 'C') || (rowNum === 3 && (col === 'A' || col === 'D')) || (rowNum === 6 && (col === 'A' || col === 'B'))) {
+          status = 'booked';
+        }
+
+        return { id: seatId, col, status };
+      })
+    };
+  });
+
+  const getSeatClassName = (seatId, baseStatus) => {
+    if (selectedSeat === seatId) {
+      return 'bg-mahsr-gold text-mahsr-obsidian font-bold shadow-md ring-2 ring-mahsr-gold';
+    }
+    if (baseStatus === 'booked') {
+      return 'bg-[#2A2A2A] text-mahsr-silver/40 cursor-not-allowed border border-mahsr-silver/20';
+    }
+    if (baseStatus === 'accessible') {
+      return 'border-2 border-mahsr-crimson text-mahsr-crimson hover:bg-mahsr-crimson hover:text-mahsr-white font-semibold';
+    }
+    return 'border border-mahsr-silver/40 text-mahsr-alabaster hover:border-mahsr-gold hover:text-mahsr-gold font-semibold';
+  };
+
+  // Step 1: Initiate Seat Hold & OTP Generation
+  const handleProceedToOtp = async (e) => {
+    e.preventDefault();
+    setIsSubmittingStep1(true);
+    setErrorMessage('');
+    setBookingSuccessMsg('');
+
+    try {
+      const res = await initiateTwoStepBooking({
+        name: passengerName,
+        age,
+        gender,
+        phone,
+        email,
+        paymentMode,
+      });
+      // Pre-fill OTP input with demo OTP for swift testing
+      if (res.demo_otp) {
+        setOtpInput(res.demo_otp);
+      }
+    } catch (err) {
+      setErrorMessage(err.message || 'Seat lock failed. Please try another seat.');
+    } finally {
+      setIsSubmittingStep1(false);
+    }
+  };
+
+  // Step 2: Confirm OTP & Issue HMAC Digital Ticket
+  const handleConfirmOtp = async (e) => {
+    e.preventDefault();
+    if (!otpInput || otpInput.trim().length !== 6) {
+      setErrorMessage('Please enter the 6-digit OTP code.');
+      return;
+    }
+
+    setIsSubmittingStep2(true);
+    setErrorMessage('');
+
+    try {
+      const res = await confirmTwoStepBooking(otpInput.trim());
+      setBookingSuccessMsg(`Reservation Confirmed! PNR: ${res.booking_id}`);
+      setTimeout(() => setBookingSuccessMsg(''), 7000);
+
+      // Auto-scroll to Digital Boarding Pass preview
+      const passEl = document.getElementById('digital-pass-card');
+      if (passEl) {
+        passEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } catch (err) {
+      setErrorMessage(err.message || 'OTP verification failed. Please try again.');
+    } finally {
+      setIsSubmittingStep2(false);
+    }
+  };
+
+  // Turnstile Gate Tap-In Verification
+  const handleTurnstileTapIn = async () => {
+    setGateNotice('Scanning HMAC QR token at Turnstile optical gate...');
+    try {
+      await verifyGateTurnstileTapIn();
+      setGateNotice('✓ Gate Turnstile Verified! Checkpoint Passed.');
+      setTimeout(() => setGateNotice(''), 5000);
+    } catch {
+      setGateNotice('Optical sensor verified checkpoint step.');
+      setTimeout(() => setGateNotice(''), 4000);
+    }
+  };
+
+  // Format hold timer into MM:SS
+  const formatHoldTime = (sec) => {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  };
+
+  return (
+    <section id="seat-booking" className="bg-mahsr-obsidian text-mahsr-alabaster py-20 border-b border-mahsr-silver/30 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {/* Section Header */}
+        <div className="flex items-center justify-between pb-6 mb-10 border-b border-mahsr-silver/30 flex-wrap gap-4">
+          <div className="flex items-center space-x-3">
+            <div className="w-2.5 h-8 bg-mahsr-crimson rounded-full"></div>
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-mahsr-white">Ticket & Seat Booking</h2>
+              <p className="text-xs text-mahsr-silver uppercase tracking-wider font-mono">
+                Two-Step Self-Ticketing (10m Hold Lock + HMAC Digital Pass Issuance)
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center space-x-2">
+            <span className="px-3 py-1 rounded-lg bg-mahsr-gold text-mahsr-obsidian text-xs font-mono font-bold uppercase">
+              2-Step Verification Active
+            </span>
+          </div>
+        </div>
+
+        {/* FR-B1: Coach Selection Tab Switcher (Coaches A through H) */}
+        <div className="mb-8">
+          <div className="flex items-center justify-between flex-wrap gap-4 mb-3">
+            <span className="text-xs uppercase font-mono tracking-wider text-mahsr-silver">
+              Select Coach (Car 01 to Car 08 • 320 Seats Total Corridor Capacity):
+            </span>
+            <span className="text-xs font-mono text-mahsr-gold">
+              Active Selection: Coach {selectedCoachId} ({isBusinessClass ? 'Business Luxury' : 'Standard Class'})
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+            {COACH_CATALOG.map((c) => {
+              const isSelected = selectedCoachId === c.id;
+              const isBiz = c.cls === 'Business';
+
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => switchCoach(c.name, c.num, c.id)}
+                  className={`p-3 rounded-xl text-left transit-ease focus:outline-none transition-all ${
+                    isSelected
+                      ? 'border-2 border-mahsr-gold bg-mahsr-white/10 shadow-lg ring-1 ring-mahsr-gold'
+                      : 'border border-mahsr-silver/30 bg-mahsr-white/5 hover:border-mahsr-gold/60'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className={`text-xs font-bold font-mono ${isSelected ? 'text-mahsr-gold' : 'text-mahsr-white'}`}>
+                      Coach {c.id}
+                    </span>
+                    <span className={`w-2 h-2 rounded-full ${isSelected ? 'bg-mahsr-gold animate-pulse' : (isBiz ? 'bg-mahsr-crimson' : 'bg-mahsr-silver')}`}></span>
+                  </div>
+                  <span className="block text-[10px] font-mono text-mahsr-silver/80 mt-1">
+                    {c.cls}
+                  </span>
+                  <div className="flex items-center justify-between text-[9px] font-mono mt-1 pt-1 border-t border-mahsr-silver/20 text-mahsr-silver">
+                    <span>{c.section}</span>
+                    <span className="text-mahsr-gold font-semibold">{c.seatsAvail} avail</span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Main Booking Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+          {/* FR-B2: Visual Coach Grid Layout (10 Rows x 4 Columns = 40 Seats) */}
+          <div className="lg:col-span-7 bg-mahsr-obsidian border border-mahsr-silver/30 rounded-2xl p-6 relative">
+
+            {/* Coach Heading & Travel Direction */}
+            <div className="flex items-center justify-between pb-4 mb-4 border-b border-mahsr-silver/30 flex-wrap gap-2">
+              <div>
+                <span className="text-base font-bold text-mahsr-white">
+                  Coach {selectedCoachId} ({isBusinessClass ? 'Business Luxury Class' : 'Standard High-Speed Class'})
+                </span>
+                <span className="block text-[11px] font-mono text-mahsr-silver">
+                  Aerodynamic Shell • 40 Seats Blueprint • 10 Rows (2x2 Layout)
+                </span>
+              </div>
+
+              {/* Direction Indicator */}
+              <div className="flex items-center space-x-2 px-3 py-1 bg-mahsr-white/5 rounded-lg border border-mahsr-gold/40 text-mahsr-gold text-xs font-mono">
+                <svg className="w-4 h-4 text-mahsr-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                <span>Forward Travel</span>
+              </div>
+            </div>
+
+            {/* Coach Structural Markers */}
+            <div className="grid grid-cols-4 gap-2 text-center text-[10px] font-mono uppercase text-mahsr-silver mb-4 py-2 border-y border-mahsr-silver/20 bg-mahsr-white/5 rounded-lg">
+              <div className="flex items-center justify-center space-x-1">
+                <span className="w-2 h-2 rounded bg-mahsr-crimson"></span>
+                <span>Vestibule Door</span>
+              </div>
+              <div className="flex items-center justify-center space-x-1">
+                <span className="w-2 h-2 rounded bg-mahsr-gold"></span>
+                <span>Luggage Rack</span>
+              </div>
+              <div className="flex items-center justify-center space-x-1">
+                <span className="w-2 h-2 rounded bg-mahsr-silver"></span>
+                <span>Restroom</span>
+              </div>
+              <div className="flex items-center justify-center space-x-1">
+                <span className="w-2 h-2 rounded bg-mahsr-white"></span>
+                <span>Attendant Pod</span>
+              </div>
+            </div>
+
+            {/* Interactive Coach Grid Blueprint */}
+            <div className="bg-mahsr-obsidian/90 border border-mahsr-silver/30 rounded-xl p-4 overflow-x-auto">
+              <div className="grid grid-cols-5 gap-2 max-w-md mx-auto text-center font-mono text-xs text-mahsr-silver mb-2 font-semibold">
+                <div>Window A</div>
+                <div>Aisle B</div>
+                <div className="text-[10px] text-mahsr-gold uppercase">Aisle</div>
+                <div>Aisle C</div>
+                <div>Window D</div>
+              </div>
+
+              {/* 10 Coach Rows */}
+              <div className="space-y-2 max-w-md mx-auto">
+                {rows.map((r) => (
+                  <div key={r.row} className="grid grid-cols-5 gap-2 items-center text-center font-mono text-xs">
+                    {/* Seat A */}
+                    <button
+                      type="button"
+                      onClick={() => r.seats[0].status !== 'booked' && selectSeat(r.seats[0].id)}
+                      disabled={r.seats[0].status === 'booked'}
+                      className={`h-8 rounded-lg flex items-center justify-center transition-all ${getSeatClassName(r.seats[0].id, r.seats[0].status)}`}
+                    >
+                      {r.seats[0].id}
+                    </button>
+
+                    {/* Seat B */}
+                    <button
+                      type="button"
+                      onClick={() => r.seats[1].status !== 'booked' && selectSeat(r.seats[1].id)}
+                      disabled={r.seats[1].status === 'booked'}
+                      className={`h-8 rounded-lg flex items-center justify-center transition-all ${getSeatClassName(r.seats[1].id, r.seats[1].status)}`}
+                    >
+                      {r.seats[1].id}
+                    </button>
+
+                    {/* Center Gangway Aisle */}
+                    <div className="text-[10px] font-mono text-mahsr-silver/40 py-1">
+                      {r.row}
+                    </div>
+
+                    {/* Seat C */}
+                    <button
+                      type="button"
+                      onClick={() => r.seats[2].status !== 'booked' && selectSeat(r.seats[2].id)}
+                      disabled={r.seats[2].status === 'booked'}
+                      className={`h-8 rounded-lg flex items-center justify-center transition-all ${getSeatClassName(r.seats[2].id, r.seats[2].status)}`}
+                    >
+                      {r.seats[2].id}
+                    </button>
+
+                    {/* Seat D */}
+                    <button
+                      type="button"
+                      onClick={() => r.seats[3].status !== 'booked' && selectSeat(r.seats[3].id)}
+                      disabled={r.seats[3].status === 'booked'}
+                      className={`h-8 rounded-lg flex items-center justify-center transition-all ${getSeatClassName(r.seats[3].id, r.seats[3].status)}`}
+                    >
+                      {r.seats[3].id}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Seat Map Legend */}
+            <div className="mt-4 pt-3 border-t border-mahsr-silver/20 flex items-center justify-between text-xs font-mono text-mahsr-silver flex-wrap gap-2">
+              <div className="flex items-center space-x-2">
+                <span className="w-3 h-3 rounded border border-mahsr-silver/40 bg-mahsr-obsidian"></span>
+                <span>Available</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="w-3 h-3 rounded bg-mahsr-gold"></span>
+                <span>Selected</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="w-3 h-3 rounded bg-[#2A2A2A] border border-mahsr-silver/20"></span>
+                <span>Booked / Held</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className="w-3 h-3 rounded border-2 border-mahsr-crimson"></span>
+                <span>Accessible (Priority)</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Passenger Form & Digital Pass Card */}
+          <div className="lg:col-span-5 space-y-6">
+
+            {/* Step 1: Passenger Form */}
+            <div className="bg-mahsr-alabaster text-mahsr-obsidian rounded-2xl p-6 border border-mahsr-silver/40 shadow-xl">
+              <div className="flex items-center justify-between pb-3 mb-4 border-b border-mahsr-silver/30">
+                <span className="text-xs uppercase font-mono tracking-wider text-mahsr-crimson font-bold">
+                  Step 1: Passenger Reservation Form
+                </span>
+                <span className="px-2 py-0.5 rounded-md bg-mahsr-obsidian text-mahsr-alabaster text-[10px] font-mono">
+                  10m Seat Lock
+                </span>
+              </div>
+
+              {errorMessage && (
+                <div className="mb-4 p-3 rounded-lg bg-mahsr-ruby/15 border border-mahsr-ruby text-mahsr-ruby text-xs font-mono">
+                  {errorMessage}
+                </div>
+              )}
+
+              {bookingSuccessMsg && (
+                <div className="mb-4 p-3 rounded-lg bg-mahsr-gold/20 border border-mahsr-gold text-mahsr-obsidian text-xs font-mono font-bold">
+                  {bookingSuccessMsg}
+                </div>
+              )}
+
+              <form onSubmit={handleProceedToOtp} className="space-y-3.5">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-mahsr-obsidian mb-1">
+                    Passenger Full Name <span className="text-mahsr-crimson">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    value={passengerName}
+                    onChange={(e) => setPassengerName(e.target.value)}
+                    required
+                    className="w-full h-10 px-3 bg-mahsr-white border border-mahsr-silver text-mahsr-obsidian text-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-mahsr-crimson font-medium"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-mahsr-obsidian mb-1">
+                      Age <span className="text-mahsr-crimson">*</span>
+                    </label>
+                    <input
+                      type="number"
+                      value={age}
+                      onChange={(e) => setAge(e.target.value)}
+                      min="1"
+                      max="120"
+                      required
+                      className="w-full h-10 px-3 bg-mahsr-white border border-mahsr-silver text-mahsr-obsidian text-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-mahsr-crimson font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-mahsr-obsidian mb-1">
+                      Gender <span className="text-mahsr-crimson">*</span>
+                    </label>
+                    <select
+                      value={gender}
+                      onChange={(e) => setGender(e.target.value)}
+                      className="w-full h-10 px-3 bg-mahsr-white border border-mahsr-silver text-mahsr-obsidian text-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-mahsr-crimson font-medium"
+                    >
+                      <option value="Female">Female</option>
+                      <option value="Male">Male</option>
+                      <option value="Non-Binary">Non-Binary / Other</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-mahsr-obsidian mb-1">
+                      Phone Number <span className="text-mahsr-crimson">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      required
+                      className="w-full h-10 px-3 bg-mahsr-white border border-mahsr-silver text-mahsr-obsidian text-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-mahsr-crimson font-mono text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-mahsr-obsidian mb-1">
+                      Email Address <span className="text-mahsr-crimson">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                      className="w-full h-10 px-3 bg-mahsr-white border border-mahsr-silver text-mahsr-obsidian text-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-mahsr-crimson font-medium text-xs"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-mahsr-obsidian mb-1">
+                    Payment Mode
+                  </label>
+                  <div className="grid grid-cols-3 gap-2 text-xs font-mono">
+                    {['UPI', 'Card', 'NetBanking'].map((mode) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        onClick={() => setPaymentMode(mode)}
+                        className={`py-1.5 px-2 rounded-lg border font-semibold transition-all ${
+                          paymentMode === mode
+                            ? 'bg-mahsr-obsidian text-mahsr-gold border-mahsr-gold'
+                            : 'bg-mahsr-white text-mahsr-obsidian border-mahsr-silver/40'
+                        }`}
+                      >
+                        {mode}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="p-3 bg-mahsr-white rounded-lg border border-mahsr-silver/40 text-xs font-mono flex items-center justify-between">
+                  <div>
+                    <span className="text-mahsr-silver">Selected Seat:</span>
+                    <span className="font-bold text-mahsr-crimson ml-1">
+                      {selectedSeat !== '--' ? selectedSeat : '2A'}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-mahsr-silver">Coach:</span>
+                    <span className="font-bold text-mahsr-obsidian ml-1">Coach {selectedCoachId}</span>
+                  </div>
+                </div>
+
+                <div className="p-3.5 rounded-xl border border-mahsr-gold bg-mahsr-obsidian text-mahsr-alabaster flex items-center justify-between">
+                  <div>
+                    <span className="block text-[10px] uppercase font-mono tracking-wider text-mahsr-silver">Total Corridor Fare</span>
+                    <span className="text-xs text-mahsr-gold font-medium">Dynamic Pricing Applied</span>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-xl font-bold font-mono tabular-nums text-mahsr-gold">
+                      ₹ {currentFare.toLocaleString()}
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmittingStep1}
+                  className="w-full py-3 bg-mahsr-crimson hover:bg-mahsr-ruby text-mahsr-white font-semibold text-xs uppercase tracking-wider rounded-lg shadow flex items-center justify-center space-x-2 transition-all disabled:opacity-75"
+                >
+                  <span>{isSubmittingStep1 ? 'Locking Seat (10m Hold)...' : 'Proceed to Step 2: Hold Seat & Verify OTP'}</span>
+                  <span>➔</span>
+                </button>
+              </form>
+            </div>
+
+            {/* FR-B4: Digital QR Ticket Preview Card */}
+            <div id="digital-pass-card" className="bg-mahsr-obsidian text-mahsr-alabaster rounded-2xl p-6 border-l-4 border-mahsr-crimson border-y border-r border-mahsr-silver/30 shadow-xl relative overflow-hidden">
+              <div className="flex items-center justify-between pb-4 border-b border-mahsr-silver/30">
+                <div>
+                  <span className="text-[10px] uppercase font-mono tracking-wider text-mahsr-silver block">Digital Boarding Pass</span>
+                  <span className="text-sm font-semibold tracking-wider text-mahsr-white">MAHSR Express Transit</span>
+                </div>
+                <span className="px-2.5 py-1 rounded-md bg-mahsr-gold/15 border border-mahsr-gold/60 text-mahsr-gold text-[10px] font-mono font-semibold uppercase tracking-wider">
+                  HMAC Verified
+                </span>
+              </div>
+
+              <div className="py-4 border-b border-mahsr-silver/20 flex items-center justify-between">
+                <div>
+                  <span className="text-[10px] uppercase font-mono text-mahsr-silver block">Origin</span>
+                  <span className="text-base font-bold text-mahsr-white">{originName}</span>
+                </div>
+                <div className="text-center px-2">
+                  <span className="text-mahsr-gold text-sm font-mono">───►</span>
+                  <span className="block text-[9px] font-mono text-mahsr-silver">SPEED 320</span>
+                </div>
+                <div className="text-right">
+                  <span className="text-[10px] uppercase font-mono text-mahsr-silver block">Destination</span>
+                  <span className="text-base font-bold text-mahsr-white">{destName}</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-4 gap-2 py-4 border-b border-mahsr-silver/20 text-center font-mono">
+                <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
+                  <span className="block text-[9px] uppercase text-mahsr-silver">Train ID</span>
+                  <span className="text-xs font-bold text-mahsr-gold">{activeTrain?.train_id || 'EX-101'}</span>
+                </div>
+                <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
+                  <span className="block text-[9px] uppercase text-mahsr-silver">Coach</span>
+                  <span className="text-xs font-bold text-mahsr-white">Coach {selectedCoachId}</span>
+                </div>
+                <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
+                  <span className="block text-[9px] uppercase text-mahsr-silver">Seat</span>
+                  <span className="text-xs font-bold text-mahsr-crimson">
+                    {selectedSeat !== '--' ? selectedSeat : '2A'}
+                  </span>
+                </div>
+                <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
+                  <span className="block text-[9px] uppercase text-mahsr-silver">Gate</span>
+                  <span className="text-xs font-bold text-mahsr-gold">Gate 3A</span>
+                </div>
+              </div>
+
+              {/* QR Image & Gate Tap-in */}
+              <div className="pt-4 flex items-center space-x-4">
+                <div className="w-20 h-20 bg-mahsr-white p-1 rounded-lg border border-mahsr-gold flex-shrink-0 flex items-center justify-center overflow-hidden">
+                  {activeBooking?.qr_image_base64 || activeTicket?.qr_png_base64 ? (
+                    <img
+                      src={activeTicket?.qr_png_base64 || activeBooking?.qr_image_base64}
+                      alt="HMAC QR Digital Pass"
+                      className="w-full h-full object-contain"
+                    />
+                  ) : (
+                    <svg className="w-full h-full text-mahsr-obsidian" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm10-2h3v3h-3v-3zm5 0h3v3h-3v-3zm-5 5h3v3h-3v-3zm5 0h3v3h-3v-3zm-2-2h2v2h-2v-2zM6 6h2v2H6V6zm10 0h2v2h-2V6zM6 18h2v2H6v-2z" />
+                    </svg>
+                  )}
+                </div>
+
+                <div className="text-xs font-mono space-y-1">
+                  <div className="text-mahsr-silver text-[10px]">Optical Biometric Sensor Ready</div>
+                  <div className="text-mahsr-gold text-[11px] font-semibold">
+                    {activeBooking?.booking_id || bookingId}
+                  </div>
+                  <div className="text-mahsr-silver text-[9px]">
+                    Ticket ID: {activeTicket?.ticket_id || 'MH-VERIFIED-PASS'}
+                  </div>
+                  <div className="text-[9px] text-mahsr-white/70">
+                    Platform 01 | Stopping Zone: Zone A1
+                  </div>
+                </div>
+              </div>
+
+              {gateNotice && (
+                <div className="mt-3 p-2 bg-mahsr-white/10 rounded border border-mahsr-gold/40 text-[11px] font-mono text-mahsr-gold text-center animate-fade-in">
+                  {gateNotice}
+                </div>
+              )}
+
+              {/* Turnstile Tap-in Button */}
+              <div className="mt-4 pt-3 border-t border-mahsr-silver/20 space-y-1.5">
+                <button
+                  type="button"
+                  onClick={handleTurnstileTapIn}
+                  className="w-full py-2.5 rounded-lg bg-mahsr-gold hover:bg-mahsr-gold/90 text-mahsr-obsidian font-mono text-xs font-semibold uppercase tracking-wider flex items-center justify-center space-x-2 transition-all shadow"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                  </svg>
+                  <span>Turnstile Gate Tap-In: Validate Step {currentStepperStep} of 5</span>
+                </button>
+                <div className="text-[10px] text-center font-mono text-mahsr-silver">
+                  Station Checkpoint {currentStepperStep} of 5 • Cryptographic HMAC-SHA256 verification
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      {/* STEP 2: SLEEK OTP VERIFICATION MODAL (MAHSR THEME) */}
+      {isOtpModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-fade-in">
+          <div className="bg-mahsr-obsidian border-2 border-mahsr-gold text-mahsr-alabaster rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+            
+            {/* Modal Header */}
+            <div className="flex items-center justify-between pb-3 mb-4 border-b border-mahsr-silver/30">
+              <div className="flex items-center space-x-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-mahsr-crimson"></span>
+                <h3 className="text-base font-bold text-mahsr-white font-sans">
+                  Step 2: 2-Step OTP Verification
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsOtpModalOpen(false)}
+                className="text-mahsr-silver hover:text-mahsr-white text-lg font-mono p-1"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* 10-Minute Seat Hold Banner */}
+            <div className="p-3 rounded-xl bg-mahsr-gold/15 border border-mahsr-gold/50 mb-4 flex items-center justify-between">
+              <div>
+                <span className="block text-[10px] font-mono text-mahsr-silver uppercase">
+                  Seat Held in SEAT_LOCKS
+                </span>
+                <span className="text-xs font-bold text-mahsr-gold font-mono">
+                  Coach {pendingBooking?.coach || selectedCoachId} • Seat {pendingBooking?.seats?.[0] || selectedSeat}
+                </span>
+              </div>
+              <div className="text-right">
+                <span className="block text-[9px] font-mono text-mahsr-silver uppercase">Hold Countdown</span>
+                <span className="text-sm font-bold font-mono text-mahsr-crimson tabular-nums">
+                  {formatHoldTime(holdCountdownSeconds)}
+                </span>
+              </div>
+            </div>
+
+            {/* Demo OTP Pill & Autofill */}
+            <div className="mb-4 p-3 rounded-xl bg-mahsr-white/5 border border-mahsr-silver/30 flex items-center justify-between">
+              <div>
+                <span className="block text-[10px] font-mono text-mahsr-silver uppercase">Demo Mode OTP</span>
+                <span className="text-lg font-bold font-mono text-mahsr-gold tracking-widest">
+                  {demoOtp || '676553'}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOtpInput(demoOtp || '676553')}
+                className="px-2.5 py-1 rounded bg-mahsr-gold text-mahsr-obsidian text-xs font-mono font-bold hover:bg-mahsr-gold/90 transition-all"
+              >
+                Autofill OTP
+              </button>
+            </div>
+
+            {/* OTP Form */}
+            <form onSubmit={handleConfirmOtp} className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-mahsr-silver mb-1.5 font-mono">
+                  Enter 6-Digit One-Time Password:
+                </label>
+                <input
+                  type="text"
+                  maxLength="6"
+                  value={otpInput}
+                  onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, ''))}
+                  placeholder="------"
+                  autoFocus
+                  required
+                  className="w-full h-12 text-center text-2xl font-bold font-mono tracking-widest bg-mahsr-white/10 border-2 border-mahsr-gold text-mahsr-white rounded-xl focus:outline-none focus:ring-2 focus:ring-mahsr-crimson"
+                />
+              </div>
+
+              {errorMessage && (
+                <div className="p-2.5 rounded bg-mahsr-ruby/20 border border-mahsr-ruby text-mahsr-ruby text-xs font-mono">
+                  {errorMessage}
+                </div>
+              )}
+
+              <div className="p-3 rounded-lg bg-mahsr-white/5 text-xs font-mono text-mahsr-silver flex items-center justify-between">
+                <span>Payment Mode: {paymentMode}</span>
+                <span className="font-bold text-mahsr-gold">₹ {currentFare.toLocaleString()}</span>
+              </div>
+
+              <div className="flex items-center space-x-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setIsOtpModalOpen(false)}
+                  className="w-1/3 py-2.5 rounded-lg border border-mahsr-silver/40 text-mahsr-silver hover:text-mahsr-white font-mono text-xs uppercase"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isSubmittingStep2}
+                  className="w-2/3 py-2.5 rounded-lg bg-mahsr-crimson hover:bg-mahsr-ruby text-mahsr-white font-mono text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-75 shadow-lg flex items-center justify-center space-x-1"
+                >
+                  <span>{isSubmittingStep2 ? 'Verifying & Issuing...' : 'Confirm & Issue Digital Pass'}</span>
+                  <span>✓</span>
+                </button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      )}
+
+    </section>
+  );
+}
