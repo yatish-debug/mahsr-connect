@@ -56,7 +56,6 @@ export default function SeatBooking() {
   const [errorMessage, setErrorMessage] = useState('');
   const [bookingSuccessMsg, setBookingSuccessMsg] = useState('');
   const [gateNotice, setGateNotice] = useState('');
-  const [showQrDataModal, setShowQrDataModal] = useState(false);
 
   const getStationName = (code) => {
     const found = stations.find(s => s.station_code === code);
@@ -777,26 +776,8 @@ export default function SeatBooking() {
                       <div className="text-[9px] text-mahsr-white/80 bg-mahsr-white/5 px-2 py-1 rounded border border-mahsr-silver/10">
                         <span className="text-mahsr-gold font-semibold">QR Payload:</span> Name, Age, Gender, Gate, Platform & Seat
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => setShowQrDataModal(!showQrDataModal)}
-                        className="text-[10px] text-mahsr-gold hover:text-white underline font-mono flex items-center space-x-1 pt-0.5"
-                      >
-                        <span>{showQrDataModal ? '▼ Hide QR Payload' : '▶ View Encoded QR Data'}</span>
-                      </button>
                     </div>
                   </div>
-
-                  {/* Expandable Raw QR Content Viewer */}
-                  {showQrDataModal && (
-                    <div className="p-2.5 rounded-lg bg-black/70 border border-mahsr-gold/50 text-[10px] font-mono text-mahsr-gold animate-fade-in whitespace-pre-line leading-relaxed">
-                      <div className="text-[9px] uppercase text-mahsr-silver font-bold pb-1 border-b border-mahsr-silver/20 mb-1 flex items-center justify-between">
-                        <span>Scanned QR Data Payload:</span>
-                        <span className="text-emerald-400">HMAC-SHA256 Valid</span>
-                      </div>
-                      {displayQrText || `MAHSR HIGH-SPEED RAIL • BOARDING PASS\nTicket ID: ${displayTicketId}\nPassenger: ${displayPassengerName}\nAge: ${displayAge} | Gender: ${displayGender}\nBoarding Gate: ${displayGate} | Platform: ${displayPlatform}\nCoach: Coach ${displayCoach} | Seat: ${displaySeat}\nTrain / Route: ${originCode}-${destCode}-0600 | Speed: 320 km/h\nHMAC-SHA256: VERIFIED`}
-                    </div>
-                  )}
 
                   {gateNotice && (
                     <div className="p-2 bg-mahsr-white/10 rounded border border-mahsr-gold/40 text-[11px] font-mono text-mahsr-gold text-center animate-fade-in">
