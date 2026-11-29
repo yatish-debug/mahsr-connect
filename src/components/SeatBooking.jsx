@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { useJourney } from '../context/JourneyContext';
+import html2canvas from 'html2canvas';
+import { jsPDF } from 'jspdf';
 
 const COACH_CATALOG = [
   { id: 'A', num: 1, name: 'Business Coach A', cls: 'Business', section: 'Front', seatsAvail: 18 },
@@ -56,6 +58,8 @@ export default function SeatBooking() {
   const [errorMessage, setErrorMessage] = useState('');
   const [bookingSuccessMsg, setBookingSuccessMsg] = useState('');
   const [gateNotice, setGateNotice] = useState('');
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [downloadStatus, setDownloadStatus] = useState('');
 
   const getStationName = (code) => {
     const found = stations.find(s => s.station_code === code);
@@ -188,6 +192,185 @@ export default function SeatBooking() {
     const m = Math.floor(sec / 60);
     const s = sec % 60;
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  };
+
+  // High-Resolution Ticket Canvas Generator (HTML2Canvas with Direct Canvas Fallback)
+  const getTicketCanvas = async () => {
+    const el = document.getElementById('printable-ticket-content') || document.getElementById('digital-pass-card');
+    if (!el) return null;
+
+    try {
+      const canvas = await html2canvas(el, {
+        scale: 2,
+        backgroundColor: '#1C1C1C',
+        useCORS: true,
+        logging: false,
+      });
+      return canvas;
+    } catch (err) {
+      console.warn('html2canvas note, generating direct ticket canvas:', err);
+      const c = document.createElement('canvas');
+      c.width = 1200;
+      c.height = 1450;
+      const ctx = c.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#1C1C1C';
+      ctx.fillRect(0, 0, 1200, 1450);
+
+      // Border
+      ctx.strokeStyle = '#C2A24F';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(30, 30, 1140, 1390);
+
+      // Header
+      ctx.fillStyle = '#C2A24F';
+      ctx.font = 'bold 24px monospace';
+      ctx.fillText('DIGITAL BOARDING PASS • CONFIRMED', 60, 90);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 36px sans-serif';
+      ctx.fillText('MAHSR Express Transit (Speed 320 km/h)', 60, 140);
+
+      // Ticket ID & PNR Bar
+      ctx.fillStyle = '#2A2A2A';
+      ctx.fillRect(60, 170, 1080, 70);
+      ctx.fillStyle = '#C2A24F';
+      ctx.font = 'bold 26px monospace';
+      ctx.fillText(`Ticket ID: ${displayTicketId}`, 80, 215);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(`PNR: ${activeBooking?.booking_id || bookingId || 'MAHSR-PASS'}`, 750, 215);
+
+      // Demographics
+      ctx.fillStyle = '#222222';
+      ctx.fillRect(60, 260, 1080, 110);
+      ctx.fillStyle = '#AAAAAA';
+      ctx.font = '20px monospace';
+      ctx.fillText('PASSENGER', 80, 295);
+      ctx.fillText('AGE', 620, 295);
+      ctx.fillText('GENDER', 850, 295);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 32px sans-serif';
+      ctx.fillText(displayPassengerName, 80, 345);
+      ctx.fillStyle = '#C2A24F';
+      ctx.fillText(`${displayAge} Yrs`, 620, 345);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(displayGender, 850, 345);
+
+      // Route
+      ctx.fillStyle = '#222222';
+      ctx.fillRect(60, 390, 1080, 80);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText(originName, 80, 440);
+      ctx.fillStyle = '#C2A24F';
+      ctx.font = '22px monospace';
+      ctx.fillText('──► 320 km/h ──►', 480, 440);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText(destName, 850, 440);
+
+      // 4 Logistics
+      const boxes = [
+        { label: 'BOARDING GATE', val: displayGate, color: '#C2A24F' },
+        { label: 'PLATFORM NO', val: displayPlatform, color: '#C2A24F' },
+        { label: 'COACH', val: `Coach ${displayCoach}`, color: '#FFFFFF' },
+        { label: 'SEAT NO', val: displaySeat, color: '#D32F2F' },
+      ];
+      boxes.forEach((b, idx) => {
+        const x = 60 + idx * 275;
+        ctx.fillStyle = '#222222';
+        ctx.fillRect(x, 490, 255, 100);
+        ctx.fillStyle = '#AAAAAA';
+        ctx.font = '18px monospace';
+        ctx.fillText(b.label, x + 20, 525);
+        ctx.fillStyle = b.color;
+        ctx.font = 'bold 28px monospace';
+        ctx.fillText(b.val, x + 20, 565);
+      });
+
+      // QR Image
+      if (displayQrImage) {
+        const img = new Image();
+        img.src = displayQrImage;
+        await new Promise((resolve) => {
+          img.onload = () => {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(60, 620, 280, 280);
+            ctx.drawImage(img, 70, 630, 260, 260);
+            resolve();
+          };
+          img.onerror = () => resolve();
+        });
+      }
+
+      ctx.fillStyle = '#10B981';
+      ctx.font = 'bold 24px monospace';
+      ctx.fillText('● Optical Biometric Sensor Ready', 370, 710);
+      ctx.fillStyle = '#AAAAAA';
+      ctx.font = '20px monospace';
+      ctx.fillText('HMAC-SHA256 Encoded Boarding Token', 370, 755);
+      ctx.fillText(`Valid on MAHSR Corridor • Train ${activeTrain?.train_id || 'MAHSR-EX-101'}`, 370, 795);
+
+      return c;
+    }
+  };
+
+  // Export Boarding Pass as PDF
+  const handleDownloadPDF = async () => {
+    setIsDownloading(true);
+    setDownloadStatus('Generating PDF...');
+    try {
+      const canvas = await getTicketCanvas();
+      if (!canvas) throw new Error('Ticket element not found.');
+
+      const imgData = canvas.toDataURL('image/jpeg', 0.98);
+      const imgWidth = 140; // mm
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+      const pdf = new jsPDF({
+        orientation: imgHeight > imgWidth ? 'portrait' : 'landscape',
+        unit: 'mm',
+        format: [imgWidth + 20, imgHeight + 20],
+      });
+
+      pdf.addImage(imgData, 'JPEG', 10, 10, imgWidth, imgHeight);
+      pdf.save(`MAHSR_Ticket_${displayTicketId}.pdf`);
+      setDownloadStatus('✓ PDF Downloaded!');
+      setTimeout(() => setDownloadStatus(''), 4000);
+    } catch (err) {
+      console.error('PDF download error:', err);
+      setDownloadStatus('PDF export failed.');
+      setTimeout(() => setDownloadStatus(''), 4000);
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
+  // Export Boarding Pass as JPG
+  const handleDownloadJPG = async () => {
+    setIsDownloading(true);
+    setDownloadStatus('Generating JPG...');
+    try {
+      const canvas = await getTicketCanvas();
+      if (!canvas) throw new Error('Ticket element not found.');
+
+      const imgData = canvas.toDataURL('image/jpeg', 0.95);
+      const link = document.createElement('a');
+      link.href = imgData;
+      link.download = `MAHSR_Ticket_${displayTicketId}.jpg`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      setDownloadStatus('✓ JPG Downloaded!');
+      setTimeout(() => setDownloadStatus(''), 4000);
+    } catch (err) {
+      console.error('JPG download error:', err);
+      setDownloadStatus('JPG export failed.');
+      setTimeout(() => setDownloadStatus(''), 4000);
+    } finally {
+      setIsDownloading(false);
+    }
   };
 
   return (
@@ -660,122 +843,169 @@ export default function SeatBooking() {
               ) : (
                 /* ACTIVE CONFIRMED DIGITAL BOARDING PASS */
                 <div className="space-y-3.5">
-                  <div className="flex items-center justify-between pb-3 border-b border-mahsr-silver/30">
-                    <div>
-                      <span className="text-[10px] uppercase font-mono tracking-wider text-mahsr-gold block font-bold">
-                        ✓ Digital Boarding Pass • Confirmed
-                      </span>
-                      <span className="text-sm font-bold tracking-wider text-mahsr-white">
-                        MAHSR Express Transit (Speed 320 km/h)
+                  <div id="printable-ticket-content" className="space-y-3.5 bg-mahsr-obsidian p-1 rounded-xl">
+                    <div className="flex items-center justify-between pb-3 border-b border-mahsr-silver/30">
+                      <div>
+                        <span className="text-[10px] uppercase font-mono tracking-wider text-mahsr-gold block font-bold">
+                          ✓ Digital Boarding Pass • Confirmed
+                        </span>
+                        <span className="text-sm font-bold tracking-wider text-mahsr-white">
+                          MAHSR Express Transit (Speed 320 km/h)
+                        </span>
+                      </div>
+                      <span className="px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/60 text-emerald-400 text-[10px] font-mono font-bold uppercase tracking-wider flex items-center space-x-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>HMAC Verified</span>
                       </span>
                     </div>
-                    <span className="px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/60 text-emerald-400 text-[10px] font-mono font-bold uppercase tracking-wider flex items-center space-x-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                      <span>HMAC Verified</span>
-                    </span>
+
+                    {/* Ticket ID & Booking Reference */}
+                    <div className="p-2.5 rounded-lg bg-mahsr-white/5 border border-mahsr-gold/40 flex items-center justify-between text-xs font-mono">
+                      <div>
+                        <span className="text-[9px] uppercase text-mahsr-silver block">Ticket ID</span>
+                        <span className="font-bold text-mahsr-gold text-xs tracking-wider">
+                          {displayTicketId}
+                        </span>
+                      </div>
+                      <div className="text-right">
+                        <span className="text-[9px] uppercase text-mahsr-silver block">Booking PNR</span>
+                        <span className="font-bold text-mahsr-white text-xs">
+                          {activeBooking?.booking_id || bookingId || 'MAHSR-PASS'}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Passenger Demographics Banner: Name, Gender, Age */}
+                    <div className="p-3 rounded-xl bg-mahsr-white/5 border border-mahsr-silver/20 grid grid-cols-12 gap-2 items-center font-mono">
+                      <div className="col-span-6 border-r border-mahsr-silver/20 pr-2">
+                        <span className="text-[9px] uppercase text-mahsr-silver block">Passenger Name</span>
+                        <span className="text-sm font-bold text-mahsr-white truncate block">
+                          {displayPassengerName}
+                        </span>
+                      </div>
+                      <div className="col-span-3 text-center border-r border-mahsr-silver/20 px-1">
+                        <span className="text-[9px] uppercase text-mahsr-silver block">Gender</span>
+                        <span className="text-xs font-bold text-mahsr-white">
+                          {displayGender}
+                        </span>
+                      </div>
+                      <div className="col-span-3 text-center pl-1">
+                        <span className="text-[9px] uppercase text-mahsr-silver block">Age</span>
+                        <span className="text-xs font-bold text-mahsr-gold">
+                          {displayAge} Yrs
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Route & Train */}
+                    <div className="py-2 px-3 rounded-lg bg-mahsr-white/5 border border-mahsr-silver/10 flex items-center justify-between">
+                      <div>
+                        <span className="text-[9px] uppercase font-mono text-mahsr-silver block">Origin</span>
+                        <span className="text-xs sm:text-sm font-bold text-mahsr-white">{originName}</span>
+                      </div>
+                      <div className="text-center px-2">
+                        <span className="text-mahsr-gold text-xs font-mono">───► 320 km/h ───►</span>
+                        <span className="block text-[8px] font-mono text-mahsr-silver">{activeTrain?.train_id || 'MAHSR-EX-101'}</span>
+                      </div>
+                      <div className="text-right">
+                        <span className="text-[9px] uppercase font-mono text-mahsr-silver block">Destination</span>
+                        <span className="text-xs sm:text-sm font-bold text-mahsr-white">{destName}</span>
+                      </div>
+                    </div>
+
+                    {/* 4 Logistics Blocks: Boarding Gate, Platform No, Coach, Seat No */}
+                    <div className="grid grid-cols-4 gap-2 text-center font-mono">
+                      <div className="p-2 bg-mahsr-gold/10 rounded-lg border border-mahsr-gold/40">
+                        <span className="block text-[9px] uppercase text-mahsr-silver">Boarding Gate</span>
+                        <span className="text-xs font-bold text-mahsr-gold">{displayGate}</span>
+                      </div>
+                      <div className="p-2 bg-mahsr-gold/10 rounded-lg border border-mahsr-gold/40">
+                        <span className="block text-[9px] uppercase text-mahsr-silver">Platform No</span>
+                        <span className="text-xs font-bold text-mahsr-gold">{displayPlatform}</span>
+                      </div>
+                      <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
+                        <span className="block text-[9px] uppercase text-mahsr-silver">Coach</span>
+                        <span className="text-xs font-bold text-mahsr-white">Coach {displayCoach}</span>
+                      </div>
+                      <div className="p-2 bg-mahsr-crimson/15 rounded-lg border border-mahsr-crimson/60">
+                        <span className="block text-[9px] uppercase text-mahsr-silver">Seat No</span>
+                        <span className="text-xs font-bold text-mahsr-crimson">{displaySeat}</span>
+                      </div>
+                    </div>
+
+                    {/* QR Image & Gate Tap-in */}
+                    <div className="pt-2 flex items-start space-x-3.5">
+                      <div className="w-24 h-24 bg-white p-1 rounded-xl border-2 border-mahsr-gold flex-shrink-0 flex items-center justify-center overflow-hidden shadow-lg">
+                        {displayQrImage ? (
+                          <img
+                            src={displayQrImage}
+                            alt={`QR Ticket for ${displayPassengerName}`}
+                            className="w-full h-full object-contain"
+                          />
+                        ) : (
+                          <svg className="w-full h-full text-mahsr-obsidian" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm10-2h3v3h-3v-3zm5 0h3v3h-3v-3zm-5 5h3v3h-3v-3zm5 0h3v3h-3v-3zm-2-2h2v2h-2v-2zM6 6h2v2H6V6zm10 0h2v2h-2V6zM6 18h2v2H6v-2z" />
+                          </svg>
+                        )}
+                      </div>
+
+                      <div className="text-xs font-mono space-y-1 flex-1 min-w-0">
+                        <div className="flex items-center space-x-1.5 text-emerald-400 text-[10px] font-bold">
+                          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                          <span>Optical Biometric Sensor Ready</span>
+                        </div>
+                        <div className="text-[10px] text-mahsr-silver">
+                          Scan at Turnstile Gate or Optical Reader
+                        </div>
+                        <div className="text-[9px] text-mahsr-white/80 bg-mahsr-white/5 px-2 py-1 rounded border border-mahsr-silver/10">
+                          <span className="text-mahsr-gold font-semibold">QR Payload:</span> Name, Age, Gender, Gate, Platform & Seat
+                        </div>
+                      </div>
+                    </div>
                   </div>
 
-                  {/* Ticket ID & Booking Reference */}
-                  <div className="p-2.5 rounded-lg bg-mahsr-white/5 border border-mahsr-gold/40 flex items-center justify-between text-xs font-mono">
-                    <div>
-                      <span className="text-[9px] uppercase text-mahsr-silver block">Ticket ID</span>
-                      <span className="font-bold text-mahsr-gold text-xs tracking-wider">
-                        {displayTicketId}
-                      </span>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-[9px] uppercase text-mahsr-silver block">Booking PNR</span>
-                      <span className="font-bold text-mahsr-white text-xs">
-                        {activeBooking?.booking_id || bookingId || 'MAHSR-PASS'}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Passenger Demographics Banner: Name, Gender, Age */}
-                  <div className="p-3 rounded-xl bg-mahsr-white/5 border border-mahsr-silver/20 grid grid-cols-12 gap-2 items-center font-mono">
-                    <div className="col-span-6 border-r border-mahsr-silver/20 pr-2">
-                      <span className="text-[9px] uppercase text-mahsr-silver block">Passenger Name</span>
-                      <span className="text-sm font-bold text-mahsr-white truncate block">
-                        {displayPassengerName}
-                      </span>
-                    </div>
-                    <div className="col-span-3 text-center border-r border-mahsr-silver/20 px-1">
-                      <span className="text-[9px] uppercase text-mahsr-silver block">Gender</span>
-                      <span className="text-xs font-bold text-mahsr-white">
-                        {displayGender}
-                      </span>
-                    </div>
-                    <div className="col-span-3 text-center pl-1">
-                      <span className="text-[9px] uppercase text-mahsr-silver block">Age</span>
-                      <span className="text-xs font-bold text-mahsr-gold">
-                        {displayAge} Yrs
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Route & Train */}
-                  <div className="py-2 px-3 rounded-lg bg-mahsr-white/5 border border-mahsr-silver/10 flex items-center justify-between">
-                    <div>
-                      <span className="text-[9px] uppercase font-mono text-mahsr-silver block">Origin</span>
-                      <span className="text-xs sm:text-sm font-bold text-mahsr-white">{originName}</span>
-                    </div>
-                    <div className="text-center px-2">
-                      <span className="text-mahsr-gold text-xs font-mono">───► 320 km/h ───►</span>
-                      <span className="block text-[8px] font-mono text-mahsr-silver">{activeTrain?.train_id || 'MAHSR-EX-101'}</span>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-[9px] uppercase font-mono text-mahsr-silver block">Destination</span>
-                      <span className="text-xs sm:text-sm font-bold text-mahsr-white">{destName}</span>
-                    </div>
-                  </div>
-
-                  {/* 4 Logistics Blocks: Boarding Gate, Platform No, Coach, Seat No */}
-                  <div className="grid grid-cols-4 gap-2 text-center font-mono">
-                    <div className="p-2 bg-mahsr-gold/10 rounded-lg border border-mahsr-gold/40">
-                      <span className="block text-[9px] uppercase text-mahsr-silver">Boarding Gate</span>
-                      <span className="text-xs font-bold text-mahsr-gold">{displayGate}</span>
-                    </div>
-                    <div className="p-2 bg-mahsr-gold/10 rounded-lg border border-mahsr-gold/40">
-                      <span className="block text-[9px] uppercase text-mahsr-silver">Platform No</span>
-                      <span className="text-xs font-bold text-mahsr-gold">{displayPlatform}</span>
-                    </div>
-                    <div className="p-2 bg-mahsr-white/5 rounded-lg border border-mahsr-silver/10">
-                      <span className="block text-[9px] uppercase text-mahsr-silver">Coach</span>
-                      <span className="text-xs font-bold text-mahsr-white">Coach {displayCoach}</span>
-                    </div>
-                    <div className="p-2 bg-mahsr-crimson/15 rounded-lg border border-mahsr-crimson/60">
-                      <span className="block text-[9px] uppercase text-mahsr-silver">Seat No</span>
-                      <span className="text-xs font-bold text-mahsr-crimson">{displaySeat}</span>
-                    </div>
-                  </div>
-
-                  {/* QR Image & Gate Tap-in */}
-                  <div className="pt-2 flex items-start space-x-3.5">
-                    <div className="w-24 h-24 bg-white p-1 rounded-xl border-2 border-mahsr-gold flex-shrink-0 flex items-center justify-center overflow-hidden shadow-lg">
-                      {displayQrImage ? (
-                        <img
-                          src={displayQrImage}
-                          alt={`QR Ticket for ${displayPassengerName}`}
-                          className="w-full h-full object-contain"
-                        />
-                      ) : (
-                        <svg className="w-full h-full text-mahsr-obsidian" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm10-2h3v3h-3v-3zm5 0h3v3h-3v-3zm-5 5h3v3h-3v-3zm5 0h3v3h-3v-3zm-2-2h2v2h-2v-2zM6 6h2v2H6V6zm10 0h2v2h-2V6zM6 18h2v2H6v-2z" />
+                  {/* Download Ticket Buttons (PDF & JPG) */}
+                  <div className="pt-3 border-t border-mahsr-silver/20 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] uppercase font-mono tracking-wider text-mahsr-silver font-semibold flex items-center space-x-1.5">
+                        <svg className="w-3.5 h-3.5 text-mahsr-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                         </svg>
+                        <span>Download Boarding Pass:</span>
+                      </span>
+                      {downloadStatus && (
+                        <span className="text-[10px] font-mono text-mahsr-gold font-bold animate-fade-in">
+                          {downloadStatus}
+                        </span>
                       )}
                     </div>
 
-                    <div className="text-xs font-mono space-y-1 flex-1 min-w-0">
-                      <div className="flex items-center space-x-1.5 text-emerald-400 text-[10px] font-bold">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                        <span>Optical Biometric Sensor Ready</span>
-                      </div>
-                      <div className="text-[10px] text-mahsr-silver">
-                        Scan at Turnstile Gate or Optical Reader
-                      </div>
-                      <div className="text-[9px] text-mahsr-white/80 bg-mahsr-white/5 px-2 py-1 rounded border border-mahsr-silver/10">
-                        <span className="text-mahsr-gold font-semibold">QR Payload:</span> Name, Age, Gender, Gate, Platform & Seat
-                      </div>
+                    <div className="grid grid-cols-2 gap-2.5 font-mono">
+                      {/* PDF Download Button */}
+                      <button
+                        type="button"
+                        onClick={handleDownloadPDF}
+                        disabled={isDownloading}
+                        className="py-2.5 px-3 rounded-lg bg-mahsr-white/10 hover:bg-mahsr-gold hover:text-mahsr-obsidian text-mahsr-alabaster text-xs font-semibold uppercase tracking-wider border border-mahsr-gold/60 flex items-center justify-center space-x-2 transition-all shadow-md active:scale-95 disabled:opacity-50"
+                      >
+                        <svg className="w-4 h-4 text-mahsr-crimson" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9.5 8.5h-2v3H6V7.5h3.5c1.1 0 2 .9 2 2s-.9 2-2 2zm8 0h-2v1.5h1.5v1.5H15.5v1.5H14V7.5h3.5v4zm-4.5 3h-2V7.5h2c1.4 0 2.5 1.1 2.5 2.5v2c0 1.4-1.1 2.5-2.5 2.5z" />
+                        </svg>
+                        <span>Download PDF</span>
+                      </button>
+
+                      {/* JPG Download Button */}
+                      <button
+                        type="button"
+                        onClick={handleDownloadJPG}
+                        disabled={isDownloading}
+                        className="py-2.5 px-3 rounded-lg bg-mahsr-white/10 hover:bg-mahsr-gold hover:text-mahsr-obsidian text-mahsr-alabaster text-xs font-semibold uppercase tracking-wider border border-mahsr-silver/40 flex items-center justify-center space-x-2 transition-all shadow-md active:scale-95 disabled:opacity-50"
+                      >
+                        <svg className="w-4 h-4 text-mahsr-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <span>Download JPG</span>
+                      </button>
                     </div>
                   </div>
 
