@@ -348,8 +348,17 @@ export const JourneyProvider = ({ children }) => {
       } else if (booking.tickets && typeof booking.tickets[0] === 'object') {
         setActiveTicket(booking.tickets[0]);
       } else {
+        const p0 = booking.passengers?.[0] || {};
         setActiveTicket({
           ticket_id: booking.tickets?.[0] || 'MH-VERIFIED-PASS',
+          passenger_name: p0.name || 'Ananya Sharma',
+          passenger: p0.name || 'Ananya Sharma',
+          age: p0.age || 32,
+          gender: p0.gender || 'Female',
+          boarding_gate: booking.boarding_gate || 'Gate 3A',
+          platform: booking.assigned_platform || 'Platform 01',
+          coach: booking.coach || selectedCoachId,
+          seat: booking.seats?.[0] || selectedSeat,
           booking_id: booking.booking_id,
           qr_png_base64: booking.qr_image_base64,
           qr_text: booking.qr_payload || booking.booking_id,
@@ -435,13 +444,25 @@ export const JourneyProvider = ({ children }) => {
       const res = await api.confirmBookingOTP(pendingBooking.booking_id, otp);
       setActiveBooking(res);
       setBookingId(res.booking_id);
-      if (res.tickets && res.tickets.length > 0) {
-        setActiveTicket(res.tickets[0]);
-      } else if (res.ticket_details && res.ticket_details.length > 0) {
+      if (res.ticket_details && res.ticket_details.length > 0) {
         setActiveTicket(res.ticket_details[0]);
+      } else if (res.tickets && res.tickets.length > 0 && typeof res.tickets[0] === 'object') {
+        setActiveTicket(res.tickets[0]);
       } else {
+        const tid = (res.tickets && res.tickets.length > 0 && typeof res.tickets[0] === 'string')
+          ? res.tickets[0]
+          : (res.booking_id ? `MH-${res.booking_id}` : 'MH-VERIFIED-PASS');
+        const p0 = res.passengers?.[0] || pendingBooking?.passengers?.[0] || {};
         setActiveTicket({
-          ticket_id: 'MH-VERIFIED-PASS',
+          ticket_id: tid,
+          passenger_name: p0.name || 'Ananya Sharma',
+          passenger: p0.name || 'Ananya Sharma',
+          age: p0.age || 32,
+          gender: p0.gender || 'Female',
+          boarding_gate: res.boarding_gate || pendingBooking?.boarding_gate || 'Gate 3A',
+          platform: res.assigned_platform || res.platform || pendingBooking?.assigned_platform || 'Platform 01',
+          coach: res.coach || pendingBooking?.coach || selectedCoachId,
+          seat: res.seats?.[0] || pendingBooking?.seats?.[0] || selectedSeat,
           booking_id: res.booking_id,
           qr_png_base64: res.qr_image_base64,
           qr_text: res.qr_payload || res.booking_id,
