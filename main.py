@@ -12,7 +12,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse, FileResponse, HTMLResponse
+from fastapi.responses import StreamingResponse, FileResponse, HTMLResponse, Response, JSONResponse
 
 from storage import initialize_storage
 from routers import planner, booking, operations, simulator
@@ -208,7 +208,9 @@ async def sse_stream(
 # -----------------------------------------------------------------------------
 
 @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False, response_class=HTMLResponse)
-def serve_landing_page():
+async def serve_landing_page(request: Request):
+    if request.method == "HEAD":
+        return Response(status_code=200, headers={"Cache-Control": "no-store"})
     # If production build dist/ exists, serve it
     dist_index = os.path.join(os.path.dirname(__file__), "dist", "index.html")
     if os.path.exists(dist_index):
@@ -354,7 +356,9 @@ def serve_landing_page():
 
 
 @app.api_route("/api", methods=["GET", "HEAD"])
-def api_root():
+async def api_root(request: Request):
+    if request.method == "HEAD":
+        return Response(status_code=200, headers={"Cache-Control": "no-store"})
     return {
         "service": "MAHSR Connect Backend Engine",
         "corridor": "Mumbai - Ahmedabad High-Speed Rail",
@@ -371,8 +375,11 @@ def api_root():
 
 
 @app.api_route("/health", methods=["GET", "HEAD"])
-def health_check():
-    return {"status": "ok"}
+async def health_check(request: Request):
+    headers = {"Cache-Control": "no-store"}
+    if request.method == "HEAD":
+        return Response(status_code=200, headers=headers)
+    return JSONResponse({"status": "ok"}, status_code=200, headers=headers)
 
 
 if __name__ == "__main__":

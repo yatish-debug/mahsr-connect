@@ -9,6 +9,7 @@ requirements.txt
 render.yaml
 Procfile
 runtime.txt
+.python-version
 test_backend.py
 MAHSR_Connect_Official_Hackathon_Submission_Report.pdf
 

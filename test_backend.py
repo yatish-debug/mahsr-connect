@@ -18,20 +18,27 @@ def run_all_tests():
     # Reset data
     initialize_storage(force_reseed=True)
 
-    # 1. Health & Root
+    # 1. Health & Root (GET + HEAD for UptimeRobot & Render probes)
     r = client.get("/")
     assert r.status_code == 200, f"Root failed: {r.text}"
     assert "MAHSR Connect" in r.text
-    print("✓ GET / (Serving index.html Landing Page) — OK")
+    assert client.head("/").status_code == 200
+    print("✓ GET/HEAD / (Serving Console / Landing Page) — OK")
 
     r = client.get("/api")
     assert r.status_code == 200
     assert r.json()["service"] == "MAHSR Connect Backend Engine"
-    print("✓ GET /api — OK")
+    assert client.head("/api").status_code == 200
+    print("✓ GET/HEAD /api — OK")
 
     r = client.get("/health")
     assert r.status_code == 200, f"Health check failed: {r.text}"
-    print("✓ GET /health — OK")
+    assert r.json() == {"status": "ok"}
+    assert r.headers.get("cache-control") == "no-store"
+    r_head = client.head("/health")
+    assert r_head.status_code == 200, f"HEAD /health failed: {r_head.status_code}"
+    assert r_head.headers.get("cache-control") == "no-store"
+    print("✓ GET/HEAD /health (no-store) — OK")
 
     # 2. Module A: Stations & Search
     r = client.get("/api/stations")
